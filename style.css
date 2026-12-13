@@ -1,19 +1,72 @@
 /* =========================================
    NUDE & CHECKERED GRID THEME VARIABLES
    ========================================= */
-@keyframes fadeUp {
-  from {
+/* 1. Animasi masuk dari bawah (slide + fade in) */
+@keyframes animMasuk {
+  0% {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(24px);
   }
-  to {
+  100% {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-.hero-section {
-  animation: fadeUp 0.8s ease-out forwards;
+/* 2. Animasi terapung berulang */
+@keyframes animTerapung {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Class untuk animasi masuk */
+.anim-masuk {
+  opacity: 0;
+  animation: animMasuk 0.7s ease-out forwards;
+}
+
+/* Kelewatan giliran masuk */
+.delay-1 {
+  animation-delay: 0.15s;
+}
+
+.delay-2 {
+  animation-delay: 0.3s;
+}
+
+.delay-3 {
+  animation-delay: 0.45s;
+}
+
+/* Class untuk animasi terapung berulang */
+.anim-terapung {
+  animation: animTerapung 2.8s ease-in-out infinite;
+}
+
+/* Efek hover pada kad atau butang */
+.anim-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.anim-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Hormati tetapan kurangkan gerakan */
+@media (prefers-reduced-motion: reduce) {
+  .anim-masuk,
+  .anim-terapung,
+  .anim-hover {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 :root {
