@@ -3,7 +3,6 @@
 <head>
 
   <div class="lanyard-system anim-masuk delay-1">
-      ...
     </div>
 
     <div class="collage-badge badge-tl anim-masuk delay-2">💻 <strong>Java &amp; C++</strong></div>
@@ -12,7 +11,6 @@
     <div class="collage-badge badge-br anim-masuk delay-3">🌐 <strong>HTML, CSS &amp; GitHub</strong></div>
 
     <div class="front-banner anim-masuk delay-1">
-      ...
     </div>
   
   <meta charset="UTF-8" />
@@ -32,7 +30,6 @@
     <div class="container nav-inner">
       <a href="#frontpage" class="brand">LUNA KHARISMA E-PORTFOLIO</a>
       <nav class="nav-links" id="navLinks">
-        <a href="#frontpage">Front Page</a>
         <a href="#about">About Me</a>
         <a href="#work">Project</a>
         <a href="#education">Education</a>
@@ -59,18 +56,13 @@
           <div class="id-details">
             <strong>LUNA KHARISMA</strong>
             <span>BINTI UTOMO</span>
-            <small>CS • SCST1133</small>
+            <small>COMPUTER SCIENCE</small>
           </div>
         </div>
-        <div class="id-footer-strip">DRAG ME AROUND</div>
+        <div class="id-footer-strip">MATRIC CARD</div>
       </div>
     </div>
 
-    <!-- Elemen Kolaj Sekitar -->
-    <div class="collage-badge badge-tl">💻 <strong>Java &amp; C++</strong></div>
-    <div class="collage-badge badge-tr">📊 <strong>Data Analytics</strong></div>
-    <div class="collage-badge badge-bl">⚡ <strong>SCST1133</strong></div>
-    <div class="collage-badge badge-br">🌐 <strong>HTML, CSS &amp; GitHub</strong></div>
 
     <!-- Banner Tengah Condong & Label Bertingkat -->
     <div class="front-banner">
@@ -366,6 +358,8 @@
     }
 
     // Kad Pelajar Boleh Tarik Panjang & Fleksibel + Tali Lanyard Melengkung
+<script>
+    // Kad Pelajar Lebih Fleksibel + Ayunan Spring Lembut Bila Dilepaskan
     (function () {
       const card = document.getElementById('studentIdCard');
       const path = document.getElementById('lanyardPath');
@@ -373,73 +367,119 @@
       if (!card || !path || !clip) return;
 
       let isDragging = false;
+      let pointerId = null;
       let startX = 0;
       let startY = 0;
+      let lastX = 0;
+      let lastY = 0;
       let dx = 0;
       let dy = 0;
+      let vx = 0;
+      let vy = 0;
       let animFrame = null;
 
       function updateLanyard(x, y) {
-        // Titik sambungan tali mengikut tarikan kad
-        const anchorX = 60 + x * 0.45;
-        const anchorY = Math.max(85, 215 + y * 0.85);
-        const ctrlX = 60 + x * 0.25;
-        const ctrlY = Math.max(40, anchorY * 0.48);
+        // Tali memanjang dan melengkung lebih luwes mengikut seretan
+        const anchorX = 55 + x * 0.42;
+        const anchorY = Math.max(55, 138 + y * 0.62);
+        const ctrlX = 55 + x * 0.24;
+        const ctrlY = Math.max(24, anchorY * 0.44);
 
-        path.setAttribute('d', `M 60 0 Q ${ctrlX} ${ctrlY} ${anchorX} ${anchorY}`);
+        path.setAttribute('d', `M 55 0 Q ${ctrlX} ${ctrlY} ${anchorX} ${anchorY}`);
         clip.setAttribute('x1', anchorX);
         clip.setAttribute('y1', anchorY - 4);
         clip.setAttribute('x2', anchorX);
-        clip.setAttribute('y2', anchorY + 12);
+        clip.setAttribute('y2', anchorY + 10);
 
-        const tilt = -14 + x * 0.14 - y * 0.03;
-        card.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${tilt}deg)`;
+        // Kecondongan lebih natural macam kad tergantung
+        const swingAngle = -12 + x * 0.16 - y * 0.03;
+        card.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${swingAngle}deg)`;
       }
 
-      function springBack() {
+      function releaseCard() {
+        if (!isDragging) return;
+        isDragging = false;
+        pointerId = null;
+
         cancelAnimationFrame(animFrame);
+        const stiffness = 0.11;
+        const damping = 0.84;
+
         function step() {
-          dx *= 0.82;
-          dy *= 0.82;
+          // Fizik spring + momentum ayunan
+          const ax = -stiffness * dx + vx * 0.15;
+          const ay = -stiffness * dy + vy * 0.15;
+
+          vx = (vx + ax) * damping;
+          vy = (vy + ay) * damping;
+
+          dx += vx;
+          dy += vy;
+
           updateLanyard(dx, dy);
 
-          if (Math.abs(dx) > 0.4 || Math.abs(dy) > 0.4) {
+          const speed = Math.hypot(vx, vy);
+          const dist = Math.hypot(dx, dy);
+
+          if (speed > 0.08 || dist > 0.35) {
             animFrame = requestAnimationFrame(step);
           } else {
             dx = 0;
             dy = 0;
+            vx = 0;
+            vy = 0;
             updateLanyard(0, 0);
           }
         }
+
         animFrame = requestAnimationFrame(step);
       }
 
       card.addEventListener('pointerdown', (e) => {
         isDragging = true;
+        pointerId = e.pointerId;
         cancelAnimationFrame(animFrame);
-        card.setPointerCapture(e.pointerId);
+        vx = 0;
+        vy = 0;
+
+        try {
+          card.setPointerCapture(pointerId);
+        } catch (_) {}
+
         startX = e.clientX - dx;
         startY = e.clientY - dy;
+        lastX = e.clientX;
+        lastY = e.clientY;
       });
 
       window.addEventListener('pointermove', (e) => {
         if (!isDragging) return;
-        // Julat tarikan panjang dan fleksibel ke kiri, kanan, dan bawah
+
+        vx = (e.clientX - lastX) * 0.65;
+        vy = (e.clientY - lastY) * 0.65;
+        lastX = e.clientX;
+        lastY = e.clientY;
+
+        // Julat lebih luas & selesa dalam 1 page
         const rawX = e.clientX - startX;
         const rawY = e.clientY - startY;
-        dx = Math.max(-260, Math.min(340, rawX));
-        dy = Math.max(-60, Math.min(320, rawY));
+        dx = Math.max(-175, Math.min(220, rawX));
+        dy = Math.max(-45, Math.min(135, rawY));
+
         updateLanyard(dx, dy);
       });
 
-      window.addEventListener('pointerup', () => {
-        if (!isDragging) return;
-        isDragging = false;
-        springBack();
+      window.addEventListener('pointerup', (e) => {
+        if (pointerId !== null && e.pointerId === pointerId) {
+          try {
+            card.releasePointerCapture(pointerId);
+          } catch (_) {}
+        }
+        releaseCard();
       });
+
+      window.addEventListener('pointercancel', releaseCard);
 
       updateLanyard(0, 0);
     })();
   </script>
-</body>
-</html>
