@@ -724,6 +724,14 @@ body {
 /* =========================================
    02. SELECTED WORK SECTION
    ========================================= */
+.work-thumb {
+  overflow: hidden;
+}
+
+.project-num {
+  z-index: 2;
+}
+
 .work-img {
   width: 100%;
   height: 100%;
