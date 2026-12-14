@@ -62,12 +62,11 @@
 @media (prefers-reduced-motion: reduce) {
   .anim-masuk,
   .anim-terapung,
-  .anim-hover,
-  .student-card,
-  .strap {
+  .anim-hover {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
+    transform: none !important;
   }
 }
 
@@ -119,6 +118,206 @@ body {
 }
 
 /* =========================================
+   FRONT PAGE STAGE & FLEXIBLE STUDENT CARD
+   ========================================= */
+.front-stage {
+  position: relative;
+  max-width: 1160px;
+  min-height: calc(100vh - 68px);
+  margin: 0 auto;
+  padding: 56px 24px 80px;
+  display: grid;
+  place-items: center;
+}
+
+.lanyard-system {
+  position: absolute;
+  top: -4px;
+  left: 16%;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lanyard-svg {
+  width: 120px;
+  height: 235px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.student-id-card {
+  margin-top: -12px;
+  width: 220px;
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-taupe);
+  border-radius: 14px;
+  padding: 10px 12px 12px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transform: rotate(-14deg);
+  box-shadow: 0 14px 28px rgba(54, 45, 39, 0.14);
+  will-change: transform;
+}
+
+.student-id-card:active {
+  cursor: grabbing;
+  box-shadow: 0 20px 36px rgba(54, 45, 39, 0.2);
+}
+
+.id-punch-hole {
+  width: 30px;
+  height: 6px;
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-taupe);
+  border-radius: 999px;
+  margin: 0 auto 8px;
+}
+
+.id-header-bar {
+  background-color: var(--text-espresso);
+  color: var(--bg-cream);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.id-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--bg-nude);
+  border: 1px solid var(--border-taupe);
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.id-photo {
+  width: 44px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border-taupe);
+  flex-shrink: 0;
+}
+
+.id-details strong {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-espresso);
+  line-height: 1.15;
+}
+
+.id-details span {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--accent-terracotta);
+  margin-top: 2px;
+}
+
+.id-details small {
+  display: block;
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.id-footer-strip {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.front-banner {
+  position: relative;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-taupe);
+  padding: 26px 56px;
+  transform: rotate(-3deg);
+  box-shadow: 0 16px 36px rgba(54, 45, 39, 0.08);
+  z-index: 15;
+}
+
+.front-banner h1 {
+  font-size: clamp(2.2rem, 5.8vw, 4.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-espresso);
+}
+
+.role-stack {
+  position: absolute;
+  right: -28px;
+  top: 56%;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-taupe);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(54, 45, 39, 0.1);
+}
+
+.role-stack span {
+  display: block;
+  padding: 9px 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  border-bottom: 1px solid var(--border-taupe);
+}
+
+.role-stack span:last-child {
+  border-bottom: none;
+}
+
+.role-stack span:first-child {
+  background-color: var(--bg-nude);
+}
+
+.collage-badge {
+  position: absolute;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-taupe);
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-size: 0.82rem;
+  box-shadow: 0 8px 18px rgba(54, 45, 39, 0.06);
+  z-index: 10;
+}
+
+.badge-tl { top: 44%; left: 3%; }
+.badge-tr { top: 15%; right: 4%; }
+.badge-bl { bottom: 18%; left: 5%; }
+.badge-br { bottom: 20%; right: 5%; }
+
+.scroll-next {
+  position: absolute;
+  bottom: 22px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-taupe);
+  padding: 8px 22px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--text-espresso);
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(54, 45, 39, 0.06);
+}
+
+.scroll-next:hover {
+  background-color: var(--bg-nude);
+}
+
+/* =========================================
    CHECKERED PATTERN UTILITIES
    ========================================= */
 .checkered-bg {
@@ -157,12 +356,11 @@ body {
   align-items: center;
   justify-content: space-between;
   height: 68px;
-  gap: 16px;
 }
 
 .brand {
   font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--text-espresso);
@@ -172,7 +370,7 @@ body {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 28px;
 }
 
 .nav-links a {
@@ -197,180 +395,6 @@ body {
   cursor: pointer;
 }
 
-/* =========================================
-   FRONT PAGE COLLAGE HERO & DRAGGABLE CARD
-   ========================================= */
-.canvas {
-  position: relative;
-  max-width: 1160px;
-  min-height: calc(100vh - 68px);
-  margin: 0 auto;
-  display: grid;
-  place-items: center;
-  padding: 56px 20px 72px;
-}
-
-/* Draggable Student ID Card */
-.lanyard-wrap {
-  position: absolute;
-  top: 0;
-  left: 16%;
-  z-index: 25;
-}
-
-.strap {
-  position: absolute;
-  top: -32px;
-  left: 20px;
-  width: 22px;
-  height: 68px;
-  background: var(--accent-terracotta);
-  border-radius: 6px;
-  transform-origin: top center;
-  transform: rotate(-26deg);
-}
-
-.student-card {
-  width: 215px;
-  background: var(--bg-nude);
-  border: 1.5px solid var(--border-taupe);
-  border-radius: 16px;
-  padding: 12px;
-  transform: rotate(-24deg);
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
-  box-shadow: 0 12px 24px rgba(54, 45, 39, 0.12);
-}
-
-.student-card:active {
-  cursor: grabbing;
-}
-
-.hole {
-  width: 28px;
-  height: 5px;
-  background: var(--bg-cream);
-  border: 1px solid var(--border-taupe);
-  border-radius: 999px;
-  margin: 0 auto 8px;
-}
-
-.card-inner {
-  background: var(--bg-card);
-  border: 1px solid var(--border-taupe);
-  border-radius: 10px;
-  padding: 10px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.card-avatar {
-  width: 40px;
-  height: 44px;
-  object-fit: cover;
-  border-radius: 8px;
-  border: 1px solid var(--border-taupe);
-  flex-shrink: 0;
-}
-
-.card-inner strong {
-  display: block;
-  font-size: 0.78rem;
-  letter-spacing: 0.03em;
-  color: var(--text-espresso);
-}
-
-.card-inner small {
-  font-size: 0.65rem;
-  color: var(--text-muted);
-  font-weight: 600;
-}
-
-/* Center Tilted Banner & Role Stack */
-.banner {
-  position: relative;
-  background: var(--bg-card);
-  border: 1px solid var(--border-taupe);
-  padding: 26px 56px;
-  transform: rotate(-3deg);
-  box-shadow: 0 16px 36px rgba(54, 45, 39, 0.08);
-  z-index: 15;
-}
-
-.banner h1 {
-  font-size: clamp(2.3rem, 5.8vw, 4.7rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--text-espresso);
-}
-
-.roles {
-  position: absolute;
-  right: -28px;
-  top: 56%;
-  background: var(--bg-card);
-  border: 1px solid var(--border-taupe);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 10px 24px rgba(54, 45, 39, 0.1);
-}
-
-.roles span {
-  display: block;
-  padding: 9px 22px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  text-align: center;
-  border-bottom: 1px solid var(--border-taupe);
-}
-
-.roles span:last-child {
-  border-bottom: none;
-}
-
-.roles span:first-child {
-  background: var(--bg-nude);
-}
-
-/* Floating Stickers */
-.sticker {
-  position: absolute;
-  background: var(--bg-card);
-  border: 1px solid var(--border-taupe);
-  padding: 10px 16px;
-  border-radius: 14px;
-  font-size: 0.82rem;
-  box-shadow: 0 8px 18px rgba(54, 45, 39, 0.06);
-  z-index: 10;
-}
-
-.s1 { top: 44%; left: 2%; }
-.s2 { top: 14%; right: 3%; }
-.s3 { bottom: 16%; left: 4%; }
-.s4 { bottom: 18%; right: 4%; }
-
-.credit {
-  position: absolute;
-  bottom: 20px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-taupe);
-  padding: 8px 22px;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  color: var(--text-espresso);
-  text-decoration: none;
-  box-shadow: 0 6px 16px rgba(54, 45, 39, 0.05);
-}
-
-.credit:hover {
-  background: var(--bg-nude);
-}
-
-/* =========================================
-   PORTRAIT IMAGE BOX
-   ========================================= */
 .portrait-img-box {
   aspect-ratio: 4 / 5;
   width: 100%;
@@ -381,7 +405,7 @@ body {
 .portrait-img-box img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: cover; /* Memastikan gambar memenuhi ruang tanpa senget */
   display: block;
 }
 
@@ -389,15 +413,16 @@ body {
    HTML5 DIALOG POPUP (CENTERED AUTOMATICALLY)
    ========================================= */
 .nude-dialog {
-  margin: auto;
+  margin: auto; /* Ini memastikan ia sentiasa di tengah skrin */
   padding: 0;
-  border: 1px solid var(--border-taupe);
-  background-color: var(--bg-card);
-  color: var(--text-espresso);
+  border: 1px solid #C6B3A2;
+  background-color: #FAF7F3;
+  color: #362D27;
   max-width: 380px;
   width: 90%;
 }
 
+/* Latar belakang gelap lut sinar di luar kotak */
 .nude-dialog::backdrop {
   background-color: rgba(54, 45, 39, 0.6);
 }
@@ -410,25 +435,25 @@ body {
 .dialog-content .tag {
   font-size: 0.72rem;
   letter-spacing: 0.1em;
-  color: var(--text-muted);
+  color: #6E6056;
   font-weight: 600;
 }
 
 .dialog-content h3 {
-  font-family: var(--font-serif);
+  font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 1.9rem;
   margin: 8px 0;
 }
 
 .dialog-content p {
   font-size: 0.9rem;
-  color: var(--text-muted);
+  color: #6E6056;
   margin-bottom: 18px;
 }
 
 .dialog-email {
-  background-color: var(--bg-nude);
-  border: 1px solid var(--border-taupe);
+  background-color: #EFE5DA;
+  border: 1px solid #C6B3A2;
   padding: 12px;
   margin-bottom: 22px;
   font-weight: 600;
@@ -559,20 +584,39 @@ body {
   flex-wrap: wrap;
 }
 
+.about-visual {
+  padding: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .portrait-frame {
   width: 100%;
   max-width: 300px;
-  margin: 36px auto;
   background-color: var(--bg-card);
   border: 1px solid var(--border-taupe);
   padding: 12px;
 }
 
+.portrait-placeholder {
+  aspect-ratio: 4 / 5;
+  background-color: var(--bg-sand);
+  border: 1px dashed var(--border-taupe);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
 .portrait-caption {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   padding-top: 10px;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
   color: var(--text-muted);
 }
@@ -863,6 +907,30 @@ body {
   font-size: 0.88rem;
 }
 
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-taupe);
+  background-color: var(--bg-cream);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--text-espresso);
+}
+
+.form-feedback {
+  margin-top: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent-terracotta);
+}
+
 /* =========================================
    RESPONSIVE DESIGN
    ========================================= */
@@ -897,7 +965,7 @@ body {
     border-bottom: none;
   }
 
-  .sticker {
+  .collage-badge {
     display: none;
   }
 }
@@ -924,20 +992,20 @@ body {
     display: flex;
   }
 
-  .banner {
+  .front-banner {
     padding: 20px 26px;
   }
 
-  .roles {
+  .role-stack {
     position: static;
     margin-top: 14px;
   }
 
-  .lanyard-wrap {
+  .lanyard-system {
     left: 8%;
   }
 
-  .student-card {
-    width: 180px;
+  .student-id-card {
+    width: 185px;
   }
 }
