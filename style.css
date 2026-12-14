@@ -145,8 +145,8 @@ body {
 
 .lanyard-system {
   position: absolute;
-  top: -4px;
-  left: 16%;
+  top: -10px;
+  left: 8%;
   z-index: 30;
   display: flex;
   flex-direction: column;
