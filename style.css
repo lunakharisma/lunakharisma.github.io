@@ -1,6 +1,20 @@
 /* =========================================
    NUDE & CHECKERED GRID THEME VARIABLES
    ========================================= */
+:root {
+  --bg-cream: #EFE6DC;
+  --bg-nude: #E5D7C8;
+  --bg-sand: #D7C3AE;
+  --bg-card: #FAF7F3;
+  --border-taupe: #C6B3A2;
+  --text-espresso: #362D27;
+  --text-muted: #6E6056;
+  --accent-terracotta: #A87C64;
+  --grid-line: rgba(181, 157, 136, 0.48);
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+}
 
 /* 1. Animasi masuk dari bawah (slide + fade in) */
 @keyframes animMasuk {
@@ -135,21 +149,6 @@
   }
 }
 
-:root {
-  --bg-cream: #EFE6DC;
-  --bg-nude: #E5D7C8;
-  --bg-sand: #D7C3AE;
-  --bg-card: #FAF7F3;
-  --border-taupe: #C6B3A2;
-  --text-espresso: #362D27;
-  --text-muted: #6E6056;
-  --accent-terracotta: #A87C64;
-  --grid-line: rgba(181, 157, 136, 0.48);
-
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
-}
-
 /* =========================================
    RESET & BASE STYLES (GRAPH PAPER BG)
    ========================================= */
@@ -223,7 +222,10 @@ body {
   transform: rotate(-14deg);
   will-change: transform;
 }
-.student-id-card:active { cursor: grabbing; }
+
+.student-id-card:active {
+  cursor: grabbing;
+}
 
 .id-card-inner {
   position: relative;
@@ -266,8 +268,18 @@ body {
   object-fit: contain;
 }
 
-.id-back-logo strong { display: block; font-size: 1rem; letter-spacing: 0.08em; }
-.id-back-logo small { display: block; font-size: 0.56rem; color: var(--text-muted); }
+.id-back-logo strong {
+  display: block;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+}
+
+.id-back-logo small {
+  display: block;
+  font-size: 0.56rem;
+  color: var(--text-muted);
+}
+
 .id-punch-hole {
   width: 30px;
   height: 6px;
@@ -496,29 +508,15 @@ body {
   cursor: pointer;
 }
 
-.portrait-img-box {
-  aspect-ratio: 4 / 5;
-  width: 100%;
-  overflow: hidden;
-  background-color: var(--bg-sand);
-}
-
-.portrait-img-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
 /* =========================================
    HTML5 DIALOG POPUP (CENTERED AUTOMATICALLY)
    ========================================= */
 .nude-dialog {
   margin: auto;
   padding: 0;
-  border: 1px solid #B9A28C;
-  background-color: #FAF6F1;
-  color: #362D27;
+  border: 1px solid var(--border-taupe);
+  background-color: var(--bg-card);
+  color: var(--text-espresso);
   max-width: 380px;
   width: 90%;
 }
@@ -535,25 +533,25 @@ body {
 .dialog-content .tag {
   font-size: 0.72rem;
   letter-spacing: 0.1em;
-  color: #66584E;
+  color: var(--text-muted);
   font-weight: 600;
 }
 
 .dialog-content h3 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 1.9rem;
   margin: 8px 0;
 }
 
 .dialog-content p {
   font-size: 0.9rem;
-  color: #66584E;
+  color: var(--text-muted);
   margin-bottom: 18px;
 }
 
 .dialog-email {
-  background-color: #D6C1AC;
-  border: 1px solid #B9A28C;
+  background-color: var(--bg-sand);
+  border: 1px solid var(--border-taupe);
   padding: 12px;
   margin-bottom: 22px;
   font-weight: 600;
@@ -626,6 +624,7 @@ body {
 .about-grid {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
+  align-items: center;
 }
 
 .about-text {
@@ -634,6 +633,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  height: 100%;
 }
 
 .about-text h1 {
@@ -684,32 +684,27 @@ body {
   flex-wrap: wrap;
 }
 
-.about-visual {
-  padding: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .portrait-frame {
   width: 100%;
   max-width: 300px;
+  margin: 36px auto;
   background-color: var(--bg-card);
   border: 1px solid var(--border-taupe);
   padding: 12px;
 }
 
-.portrait-placeholder {
+.portrait-img-box {
   aspect-ratio: 4 / 5;
+  width: 100%;
+  overflow: hidden;
   background-color: var(--bg-sand);
-  border: 1px dashed var(--border-taupe);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
+}
+
+.portrait-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .portrait-caption {
@@ -724,22 +719,6 @@ body {
 /* =========================================
    02. SELECTED WORK SECTION
    ========================================= */
-.work-thumb {
-  overflow: hidden;
-}
-
-.project-num {
-  z-index: 2;
-}
-
-.work-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 6px;
-  border: 1px solid var(--border-taupe);
-  display: block;
-}
 .work-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -769,17 +748,28 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 
 .project-num {
   position: absolute;
   top: 12px;
   left: 14px;
+  z-index: 2;
   font-size: 0.78rem;
   font-weight: 600;
   background-color: var(--bg-card);
   border: 1px solid var(--border-taupe);
   padding: 2px 8px;
+}
+
+.work-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border-taupe);
+  display: block;
 }
 
 .mockup-box {
@@ -1066,6 +1056,10 @@ body {
 
   .about-text h1 {
     font-size: 2.2rem;
+  }
+
+  .portrait-frame {
+    margin: 28px auto;
   }
 
   .work-card,
