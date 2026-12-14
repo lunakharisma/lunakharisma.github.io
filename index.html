@@ -1,11 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUNA KHARISMA | E-Portfolio</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Link to External CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#frontpage" class="brand">LUNA KHARISMA</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#frontpage">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#work">Project</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+    </div>
+  </header>
 
   <!-- FRONT PAGE (ATAS SEKALI) -->
   <section id="frontpage" class="front-stage">
     <!-- Kad Pelajar Boleh Tarik -->
-    <div class="lanyard-system anim-masuk delay-1">
+    <div class="lanyard-system">
       <svg class="lanyard-svg" viewBox="0 0 120 260" preserveAspectRatio="none" aria-hidden="true">
         <path id="lanyardPath" d="M 55 0 Q 55 62 55 138" fill="none" stroke="#8C6D56" stroke-width="10" stroke-linecap="round" />
         <line id="lanyardClip" x1="55" y1="134" x2="55" y2="148" stroke="#362D27" stroke-width="4" stroke-linecap="round" />
@@ -44,34 +70,6 @@
 
     <a href="#about" class="scroll-next anim-masuk delay-3">Scroll to Next Page ↓</a>
   </section>
-
-    <a href="#about" class="scroll-next">Scroll to Next Page ↓</a>
-  </section>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUNA KHARISMA | E-Portfolio</title>
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Link to External CSS -->
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-
-  <!-- Navigation Bar -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#frontpage" class="brand">LUNA KHARISMA E-PORTFOLIO</a>
-      <nav class="nav-links" id="navLinks">
-        <a href="#about">About Me</a>
-        <a href="#work">Project</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
-      </nav>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
-    </div>
-  </header>
 
   <!-- KOD ASAL KAMU Bermula DI SINI -->
   <main class="container">
@@ -353,8 +351,6 @@
       e.target.reset();
     }
 
-    // Kad Pelajar Boleh Tarik Panjang & Fleksibel + Tali Lanyard Melengkung
-<script>
     // Kad Pelajar Lebih Fleksibel + Ayunan Spring Lembut Bila Dilepaskan
     (function () {
       const card = document.getElementById('studentIdCard');
@@ -376,10 +372,10 @@
 
       function updateLanyard(x, y) {
         // Tali memanjang dan melengkung lebih luwes mengikut seretan
-        const anchorX = 55 + x * 0.42;
-        const anchorY = Math.max(55, 138 + y * 0.62);
-        const ctrlX = 55 + x * 0.24;
-        const ctrlY = Math.max(24, anchorY * 0.44);
+        const anchorX = 55 + x * 0.45;
+        const anchorY = Math.max(55, 138 + y * 0.65);
+        const ctrlX = 55 + x * 0.28;
+        const ctrlY = Math.max(24, anchorY * 0.42);
 
         path.setAttribute('d', `M 55 0 Q ${ctrlX} ${ctrlY} ${anchorX} ${anchorY}`);
         clip.setAttribute('x1', anchorX);
@@ -387,8 +383,8 @@
         clip.setAttribute('x2', anchorX);
         clip.setAttribute('y2', anchorY + 10);
 
-        // Kecondongan lebih natural macam kad tergantung
-        const swingAngle = -12 + x * 0.16 - y * 0.03;
+        // Kecondongan fleksibel ikut tarikan dan ayunan
+        const swingAngle = -12 + x * 0.18 - y * 0.04;
         card.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${swingAngle}deg)`;
       }
 
@@ -398,13 +394,13 @@
         pointerId = null;
 
         cancelAnimationFrame(animFrame);
-        const stiffness = 0.11;
-        const damping = 0.84;
+        const stiffness = 0.095;
+        const damping = 0.85;
 
         function step() {
-          // Fizik spring + momentum ayunan
-          const ax = -stiffness * dx + vx * 0.15;
-          const ay = -stiffness * dy + vy * 0.15;
+          // Fizik spring + ayunan semula jadi selepas dilepaskan
+          const ax = -stiffness * dx + vx * 0.14;
+          const ay = -stiffness * dy + vy * 0.14;
 
           vx = (vx + ax) * damping;
           vy = (vy + ay) * damping;
@@ -451,16 +447,16 @@
       window.addEventListener('pointermove', (e) => {
         if (!isDragging) return;
 
-        vx = (e.clientX - lastX) * 0.65;
-        vy = (e.clientY - lastY) * 0.65;
+        vx = (e.clientX - lastX) * 0.7;
+        vy = (e.clientY - lastY) * 0.7;
         lastX = e.clientX;
         lastY = e.clientY;
 
-        // Julat lebih luas & selesa dalam 1 page
+        // Julat lebih luas & fleksibel dalam 1 page
         const rawX = e.clientX - startX;
         const rawY = e.clientY - startY;
-        dx = Math.max(-175, Math.min(220, rawX));
-        dy = Math.max(-45, Math.min(135, rawY));
+        dx = Math.max(-185, Math.min(230, rawX));
+        dy = Math.max(-45, Math.min(140, rawY));
 
         updateLanyard(dx, dy);
       });
@@ -479,3 +475,5 @@
       updateLanyard(0, 0);
     })();
   </script>
+</body>
+</html>
