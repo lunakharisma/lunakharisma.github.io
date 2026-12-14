@@ -215,24 +215,6 @@ body {
 .student-id-card {
   margin-top: -28px;
   width: 210px;
-  background-color: var(--bg-card);
-  border: 1.5px solid var(--border-taupe);
-  border-radius: 14px;
-  padding: 10px 12px 12px;
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
-  transform: rotate(-14deg);
-  box-shadow: 0 14px 28px rgba(54, 45, 39, 0.14);
-  will-change: transform;
-}
-.student-id-card:active {
-  cursor: grabbing;
-  box-shadow: 0 20px 36px rgba(54, 45, 39, 0.2);
-}
- .student-id-card {
-  margin-top: -28px;
-  width: 210px;
   min-height: 158px;
   cursor: grab;
   user-select: none;
@@ -1126,57 +1108,4 @@ body {
   .student-id-card {
     width: 185px;
   }
-
- /* =========================================
-   EDUCATION LOGO FRAME (SIDE & UNIFORM SIZE)
-   ========================================= */
-.edu-cell {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.edu-content {
-  flex: 1;
-  min-width: 0;
-}
-
-.edu-logo-card {
-  flex-shrink: 0;
-  width: 76px;
-  height: 76px;
-  background-color: var(--bg-card);
-  border: 1.5px solid var(--border-taupe);
-  border-radius: 12px;
-  padding: 5px;
-  box-shadow: 3px 3px 0 var(--bg-nude);
-  transition: transform 0.25s ease, border-color 0.25s ease;
-}
-
-.edu-logo-frame {
-  width: 100%;
-  height: 100%;
-  background-color: var(--bg-nude);
-  border: 1px dashed var(--border-taupe);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 5px;
-  overflow: hidden;
-}
-
-.edu-logo {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  display: block;
-}
-
-.edu-cell:hover .edu-logo-card {
-  transform: translateY(-2px);
-  border-color: var(--accent-terracotta);
 }
