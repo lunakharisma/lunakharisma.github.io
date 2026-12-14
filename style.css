@@ -3,6 +3,17 @@
    ========================================= */
 
 /* 1. Animasi masuk dari bawah (slide + fade in) */
+@keyframes animMasuk {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Kekalkan kecondongan banner selepas animasi masuk */
 @keyframes animMasukBanner {
   0% {
@@ -15,10 +26,37 @@
   }
 }
 
+.anim-masuk {
+  opacity: 0;
+  animation: animMasuk 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .front-banner.anim-masuk {
   animation-name: animMasukBanner;
 }
+
+.delay-1 {
+  animation-delay: 0.12s;
+}
+
+.delay-2 {
+  animation-delay: 0.24s;
+}
+
+.delay-3 {
+  animation-delay: 0.36s;
+}
+
 /* Class untuk animasi terapung berulang */
+@keyframes animTerapung {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
 .anim-terapung {
   animation: animTerapung 2.8s ease-in-out infinite;
 }
@@ -46,15 +84,15 @@
 }
 
 :root {
-  --bg-cream: #EFE6DC;
-  --bg-nude: #E5D7C8;
-  --bg-sand: #D7C3AE;
-  --bg-card: #FAF7F3;
-  --border-taupe: #C6B3A2;
+  --bg-cream: #E3D3C2;
+  --bg-nude: #D6C1AC;
+  --bg-sand: #C6AD94;
+  --bg-card: #FAF6F1;
+  --border-taupe: #B9A28C;
   --text-espresso: #362D27;
-  --text-muted: #6E6056;
-  --accent-terracotta: #A87C64;
-  --grid-line: rgba(181, 157, 136, 0.48);
+  --text-muted: #66584E;
+  --accent-terracotta: #9E725A;
+  --grid-line: rgba(158, 132, 108, 0.45);
 
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
@@ -308,8 +346,8 @@ body {
 .checkered-subtle {
   background-color: var(--bg-nude);
   background-image:
-    linear-gradient(to right, rgba(198, 179, 162, 0.45) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(198, 179, 162, 0.45) 1px, transparent 1px);
+    linear-gradient(to right, rgba(185, 162, 140, 0.5) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(185, 162, 140, 0.5) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
@@ -320,7 +358,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(247, 242, 236, 0.94);
+  background-color: rgba(227, 211, 194, 0.94);
   backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--border-taupe);
 }
@@ -379,7 +417,7 @@ body {
 .portrait-img-box img {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* Memastikan gambar memenuhi ruang tanpa senget */
+  object-fit: cover;
   display: block;
 }
 
@@ -387,16 +425,15 @@ body {
    HTML5 DIALOG POPUP (CENTERED AUTOMATICALLY)
    ========================================= */
 .nude-dialog {
-  margin: auto; /* Ini memastikan ia sentiasa di tengah skrin */
+  margin: auto;
   padding: 0;
-  border: 1px solid #C6B3A2;
-  background-color: #FAF7F3;
+  border: 1px solid #B9A28C;
+  background-color: #FAF6F1;
   color: #362D27;
   max-width: 380px;
   width: 90%;
 }
 
-/* Latar belakang gelap lut sinar di luar kotak */
 .nude-dialog::backdrop {
   background-color: rgba(54, 45, 39, 0.6);
 }
@@ -409,7 +446,7 @@ body {
 .dialog-content .tag {
   font-size: 0.72rem;
   letter-spacing: 0.1em;
-  color: #6E6056;
+  color: #66584E;
   font-weight: 600;
 }
 
@@ -421,13 +458,13 @@ body {
 
 .dialog-content p {
   font-size: 0.9rem;
-  color: #6E6056;
+  color: #66584E;
   margin-bottom: 18px;
 }
 
 .dialog-email {
-  background-color: #EFE5DA;
-  border: 1px solid #C6B3A2;
+  background-color: #D6C1AC;
+  border: 1px solid #B9A28C;
   padding: 12px;
   margin-bottom: 22px;
   font-weight: 600;
@@ -453,7 +490,7 @@ body {
 
 .btn-solid {
   background-color: var(--text-espresso);
-  color: var(--bg-cream);
+  color: var(--bg-card);
   border: 1px solid var(--text-espresso);
 }
 
@@ -774,7 +811,7 @@ body {
 
 .skill-list li {
   padding: 8px 0;
-  border-bottom: 1px dashed rgba(198, 179, 162, 0.6);
+  border-bottom: 1px dashed rgba(185, 162, 140, 0.65);
   font-size: 0.92rem;
   display: flex;
   align-items: center;
