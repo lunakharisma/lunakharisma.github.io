@@ -71,15 +71,15 @@
 }
 
 :root {
-  --bg-cream: #F7F2EC;
-  --bg-nude: #EFE5DA;
-  --bg-sand: #E4D5C5;
+  --bg-cream: #EFE6DC;
+  --bg-nude: #E5D7C8;
+  --bg-sand: #D7C3AE;
   --bg-card: #FAF7F3;
   --border-taupe: #C6B3A2;
   --text-espresso: #362D27;
   --text-muted: #6E6056;
   --accent-terracotta: #A87C64;
-  --grid-line: rgba(198, 179, 162, 0.35);
+  --grid-line: rgba(181, 157, 136, 0.48);
 
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
