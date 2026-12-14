@@ -3,20 +3,25 @@
    ========================================= */
 
 /* 1. Animasi masuk dari bawah (slide + fade in) */
-/* Kekalkan kecondongan banner selepas animasi masuk */
-@keyframes animMasukBanner {
+@keyframes animMasuk {
   0% {
     opacity: 0;
-    transform: translateY(24px) rotate(-3deg);
+    transform: translateY(24px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) rotate(-3deg);
+    transform: translateY(0);
   }
 }
 
-.front-banner.anim-masuk {
-  animation-name: animMasukBanner;
+.anim-masuk {
+  opacity: 0;
+  animation: animMasuk 0.7s ease-out forwards;
+}
+
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.3s; }
+.delay-3 { animation-delay: 0.45s; }
 }
 /* Class untuk animasi terapung berulang */
 .anim-terapung {
