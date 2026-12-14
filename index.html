@@ -1,6 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <nav class="navbar">
+    <div class="links">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Work</a>
+      <a href="#">Skills</a>
+      <a href="#">Contact</a>
+    </div>
+    <span class="badge">● AVAILABLE</span>
+  </nav>
+
+  <!-- Front Page Hero -->
+  <main class="canvas">
+
+    <!-- Draggable Student Card -->
+    <div class="lanyard-wrap">
+      <div class="strap" id="strap"></div>
+      <div class="student-card" id="card">
+        <div class="hole"></div>
+        <div class="card-inner">
+          <div class="avatar"></div>
+          <div>
+            <strong>YOUR NAME</strong>
+            <small>CS STUDENT • DEV</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Stickers -->
+    <div class="sticker s1">💻 <strong>Python &amp; C++</strong></div>
+    <div class="sticker s2">📊 <strong>Data Visualization</strong></div>
+    <div class="sticker s3">⚡ <strong>Digital Logic</strong></div>
+    <div class="sticker s4">🎨 <strong>HTML &amp; CSS</strong></div>
+
+    <!-- Center Banner -->
+    <div class="banner">
+      <h1>MY PORTFOLIO</h1>
+      <div class="roles">
+        <span>Student</span>
+        <span>Developer</span>
+        <span>Web Designer</span>
+      </div>
+    </div>
+
+    <div class="credit">Presented by <strong>Your Name</strong></div>
+  </main>
+
+  <!-- Minimal Drag & Spring Script -->
+  <script>
+    const card = document.getElementById('card');
+    const strap = document.getElementById('strap');
+    let dragging = false, sx = 0, sy = 0, x = 0, y = 0;
+
+    card.onpointerdown = e => {
+      dragging = true;
+      card.setPointerCapture(e.pointerId);
+      card.style.transition = strap.style.transition = 'none';
+      sx = e.clientX - x;
+      sy = e.clientY - y;
+    };
+
+    window.onpointermove = e => {
+      if (!dragging) return;
+      x = Math.max(-140, Math.min(180, e.clientX - sx));
+      y = Math.max(-50, Math.min(150, e.clientY - sy));
+      card.style.transform = `translate(${x}px, ${y}px) rotate(${-24 + x * 0.12}deg)`;
+      strap.style.transform = `rotate(${-26 + x * 0.15}deg) scaleY(${1 + y * 0.004})`;
+    };
+
+    window.onpointerup = () => {
+      if (!dragging) return;
+      dragging = false;
+      x = y = 0;
+      card.style.transition = strap.style.transition = 'transform 0.6s cubic-bezier(.22,1.5,.36,1)';
+      card.style.transform = 'translate(0, 0) rotate(-24deg)';
+      strap.style.transform = 'rotate(-26deg) scaleY(1)';
+    };
+  </script>
+</body>
+</html>
+  
   <div class="kotak-asal-kamu anim-masuk delay-1">
 <a href="#contact" class="butang-asal-kamu anim-hover"></a>
 <span class="badge-asal-kamu anim-terapung"></span>
