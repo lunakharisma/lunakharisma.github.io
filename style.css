@@ -1,6 +1,186 @@
 /* =========================================
    NUDE & CHECKERED GRID THEME VARIABLES
    ========================================= */
+:root {
+  --cream: #F7F1E8;
+  --grid: #E8DEC9;
+  --sand: #EFE5D8;
+  --ivory: #FCF9F4;
+  --espresso: #33241D;
+  --border: #DFD2C2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--cream);
+  color: var(--espresso);
+  height: 100vh;
+  overflow: hidden;
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+/* Navbar */
+.navbar {
+  max-width: 1200px;
+  margin: 16px auto 0;
+  background: var(--espresso);
+  color: var(--cream);
+  padding: 12px 24px;
+  border-radius: 999px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.links { display: flex; gap: 20px; }
+.links a { color: #E5D9CC; text-decoration: none; font-size: 0.85rem; }
+.links a:hover { color: #FFF; }
+.badge { font-size: 0.72rem; color: #9AD4A6; font-weight: 700; }
+
+/* Main Front Page Area */
+.canvas {
+  position: relative;
+  max-width: 1200px;
+  height: calc(100vh - 75px);
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+/* Draggable Student Card */
+.lanyard-wrap {
+  position: absolute;
+  top: -10px;
+  left: 22%;
+  z-index: 20;
+}
+
+.strap {
+  position: absolute;
+  top: -35px;
+  left: 20px;
+  width: 22px;
+  height: 70px;
+  background: #8B6952;
+  border-radius: 6px;
+  transform-origin: top center;
+  transform: rotate(-26deg);
+}
+
+.student-card {
+  width: 210px;
+  background: var(--sand);
+  border: 2px solid #D8C2AA;
+  border-radius: 16px;
+  padding: 12px;
+  transform: rotate(-24deg);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  box-shadow: 0 12px 24px rgba(51, 36, 29, 0.14);
+}
+.student-card:active { cursor: grabbing; }
+
+.hole {
+  width: 26px; height: 5px;
+  background: var(--cream);
+  border-radius: 99px;
+  margin: 0 auto 8px;
+}
+
+.card-inner {
+  background: var(--ivory);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 38px; height: 42px;
+  background: #C59B7E;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.card-inner strong { display: block; font-size: 0.78rem; }
+.card-inner small { font-size: 0.65rem; color: #7C685B; }
+
+/* Center Banner & Stacked Roles */
+.banner {
+  position: relative;
+  background: var(--ivory);
+  border: 1.5px solid var(--border);
+  padding: 24px 56px;
+  transform: rotate(-3deg);
+  box-shadow: 0 16px 36px rgba(51, 36, 29, 0.08);
+}
+
+.banner h1 {
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.roles {
+  position: absolute;
+  right: -28px;
+  top: 55%;
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(51, 36, 29, 0.1);
+}
+
+.roles span {
+  display: block;
+  padding: 9px 22px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.roles span:last-child { border-bottom: none; }
+.roles span:first-child { background: var(--sand); }
+
+/* Floating Stickers */
+.sticker {
+  position: absolute;
+  background: var(--sand);
+  border: 1px solid var(--border);
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-size: 0.82rem;
+  box-shadow: 0 8px 18px rgba(51, 36, 29, 0.06);
+}
+.s1 { top: 44%; left: 3%; }
+.s2 { top: 14%; right: 5%; }
+.s3 { bottom: 16%; left: 6%; }
+.s4 { bottom: 18%; right: 6%; }
+
+/* Bottom Credit */
+.credit {
+  position: absolute;
+  bottom: 22px;
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  padding: 8px 22px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 768px) {
+  .links, .sticker { display: none; }
+  .banner { padding: 20px 26px; }
+  .roles { position: static; margin-top: 14px; }
+}
 /* 1. Animasi masuk dari bawah (slide + fade in) */
 @keyframes animMasuk {
   0% {
