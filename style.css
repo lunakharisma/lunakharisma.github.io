@@ -1126,4 +1126,26 @@ body {
   .student-id-card {
     width: 185px;
   }
+
+   .edu-logo-card {
+  width: 78px;
+  height: 78px;
+  background-color: var(--bg-nude);
+  border: 1px solid var(--border-taupe);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  margin-bottom: 14px;
+}
+
+.edu-logo {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
 }
