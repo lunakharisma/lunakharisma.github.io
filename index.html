@@ -16,68 +16,73 @@
   <!-- Navigation Bar -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#home" class="brand">LUNA KHARISMA E-PORTFOLIO</a>
+      <a href="#frontpage" class="brand">LUNA KHARISMA E-PORTFOLIO</a>
       <nav class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
+        <a href="#frontpage">Front Page</a>
         <a href="#about">About Me</a>
         <a href="#work">Project</a>
         <a href="#education">Education</a>
         <a href="#skills">Skills</a>
-        <button type="button" class="btn-outline" onclick="document.getElementById('emailDialog').showModal()">Contact</button>
       </nav>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
     </div>
   </header>
 
-  <!-- FRONT PAGE: Interactive Nude Collage Hero -->
-  <section id="home" class="hero-canvas">
-    <!-- Draggable Student ID Lanyard Card -->
-    <div class="lanyard-wrap">
-      <div class="strap" id="strap"></div>
-      <div class="student-card" id="card" title="Drag me!">
-        <div class="hole"></div>
-        <div class="card-inner">
-          <img src="gambar.PNG" alt="Luna Kharisma" class="card-avatar" />
-          <div>
+  <!-- FRONT PAGE (ATAS SEKALI) -->
+  <section id="frontpage" class="front-stage">
+    <!-- Kad Pelajar Boleh Tarik Panjang & Fleksibel -->
+    <div class="lanyard-system">
+      <svg class="lanyard-svg" viewBox="0 0 120 260" preserveAspectRatio="none" aria-hidden="true">
+        <path id="lanyardPath" d="M 60 0 Q 60 120 60 220" fill="none" stroke="#8C6D56" stroke-width="10" stroke-linecap="round" />
+        <line id="lanyardClip" x1="60" y1="216" x2="60" y2="232" stroke="#362D27" stroke-width="4" stroke-linecap="round" />
+      </svg>
+
+      <div class="student-id-card" id="studentIdCard" title="Tarik kad ini ke mana-mana!">
+        <div class="id-punch-hole"></div>
+        <div class="id-header-bar">UTM • DATA ENGINEERING</div>
+        <div class="id-profile">
+          <img src="gambar.PNG" alt="Luna Kharisma" class="id-photo" />
+          <div class="id-details">
             <strong>LUNA KHARISMA</strong>
-            <small>DATA ENG • UTM</small>
+            <span>BINTI UTOMO</span>
+            <small>CS • SCST1133</small>
           </div>
         </div>
+        <div class="id-footer-strip">DRAG ME AROUND</div>
       </div>
     </div>
 
-    <!-- Floating Stickers -->
-    <div class="sticker s1">💻 <strong>Java &amp; C++</strong></div>
-    <div class="sticker s2">📊 <strong>Data Analytics</strong></div>
-    <div class="sticker s3">⚡ <strong>SCST1133</strong></div>
-    <div class="sticker s4">🌐 <strong>HTML, CSS &amp; GitHub</strong></div>
+    <!-- Elemen Kolaj Sekitar -->
+    <div class="collage-badge badge-tl">💻 <strong>Java &amp; C++</strong></div>
+    <div class="collage-badge badge-tr">📊 <strong>Data Analytics</strong></div>
+    <div class="collage-badge badge-bl">⚡ <strong>SCST1133</strong></div>
+    <div class="collage-badge badge-br">🌐 <strong>HTML, CSS &amp; GitHub</strong></div>
 
-    <!-- Center Banner -->
-    <div class="banner">
+    <!-- Banner Tengah Condong & Label Bertingkat -->
+    <div class="front-banner">
       <h1>MY PORTFOLIO</h1>
-      <div class="roles">
-        <span>Data Eng Student</span>
+      <div class="role-stack">
+        <span>Student</span>
         <span>Developer</span>
-        <span>UTM Johor</span>
+        <span>Data Eng</span>
       </div>
     </div>
 
-    <a href="#about" class="credit">Presented by <strong>Luna Kharisma</strong> ↓</a>
+    <a href="#about" class="scroll-next">Scroll to Next Page ↓</a>
   </section>
 
-  <!-- EXISTING PORTFOLIO SECTIONS -->
+  <!-- KOD ASAL KAMU Bermula DI SINI -->
   <main class="container">
     <!-- Section 1: About Me -->
     <section id="about" class="grid-box section-block">
       <div class="box-header">
         <span class="tag">01 / ABOUT ME</span>
-        <span class="coords">KULAI, JOHOR</span>
       </div>
       <div class="about-grid">
         <div class="about-text">
           <h1>LUNA KHARISMA BINTI UTOMO</h1>
           <p>
-            Hello, I’m <strong>Luna</strong> — a Computer Science student majoring in Data Engineering at University Technology Malaysia (UTM). I’m passionate about learning new things and exploring the world of technology, particularly in data analytics.
+            Hello, I’m <strong>Luna</strong> — a Computer Science student majoring in Data Engineering at University Technology Malaysia (UTM). I’m passionate about learning new things and exploring the world of technology, particulary in data analytics.
           </p>
           <div class="about-meta">
             <div class="meta-cell">
@@ -85,17 +90,34 @@
               <span class="meta-value">Kulai, Johor, MY</span>
             </div>
             <div class="meta-cell">
-              <span class="meta-label">SKILLS</span>
-              <span class="meta-value">Java, C++, GitHub</span>
+              <span class="meta-label">SKILSS</span>
+              <span class="meta-value">Java, C++, Github</span>
             </div>
           </div>
           <div class="hero-actions">
             <a href="#work" class="btn-solid">Explore Work</a>
-            <button type="button" class="btn-solid" onclick="document.getElementById('emailDialog').showModal()">Contact Me</button>
+
+            <!-- Butang Contact Me -->
+            <button class="btn-solid" onclick="document.getElementById('emailDialog').showModal()">Contact Me</button>
+
+            <!-- Kotak Pop-up Rasmi HTML5 (Terus di Tengah Skrin) -->
+            <dialog id="emailDialog" class="nude-dialog">
+              <div class="dialog-content">
+                <span class="tag">DIRECT CONTACT</span>
+                <h3>Get in Touch</h3>
+                <p>Drop me an email directly at:</p>
+
+                <div class="dialog-email">
+                  lunakharisma@graduate.utm.my
+                </div>
+
+                <button class="btn-solid" onclick="document.getElementById('emailDialog').close()">Close</button>
+              </div>
+            </dialog>
           </div>
         </div>
 
-        <!-- Portrait Frame -->
+        <!-- KOD SELEPAS LETAK GAMBAR -->
         <div class="portrait-frame">
           <div class="portrait-img-box">
             <img src="gambar.PNG" alt="Luna Kharisma" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
@@ -116,7 +138,7 @@
 
       <div class="work-grid">
         <!-- Project 1 -->
-        <article class="work-card" onclick="openProjectModal('INDUSTRY TALK 1', 'Dr. Zahari Othman', 'Director, Centre for Teaching Thinking & Innovation (CenT-TI) — Tuesday, 3 November 2026 at N28, BK1.', 'SCST1133 Industry Talk')">
+        <article class="work-card" onclick="openProjectModal('INDUSTRY TALK 1', 'E-Commerce & Brand Identity', 'A serene e-commerce web design and visual system built for a botanical skincare label. Focused on editorial typography, tactile beige palettes, and seamless checkout flows.', 'Figma, HTML/CSS, Shopify')">
           <div class="work-thumb checkered-subtle">
             <span class="project-num">01</span>
             <div class="mockup-box">PHOTO</div>
@@ -124,13 +146,13 @@
           <div class="work-info">
             <span class="work-cat">INDUSTRY TALK 1</span>
             <h3>Dr. Zahari Othman</h3>
-            <p>Director, Centre for Teaching Thinking &amp; Innovation (CenT-TI) <br><br> Tuesday, 3 November 2026 <br> N28, BK1</p>
+            <p>Director, Centre for Teaching Thinking &amp; Innovation (CenT-TI) <br> <br> Tuesday, 3 November 2026 <br> N28, BK1</p>
             <span class="view-link">View Case Study &rarr;</span>
           </div>
         </article>
 
         <!-- Project 2 -->
-        <article class="work-card" onclick="openProjectModal('INDUSTRY TALK 2', 'Muhammad Haziq', 'Manager, Analytics Engineering, ORTECH — Tuesday, 24 November 2026 at N24, DK7.', 'Analytics Engineering')">
+        <article class="work-card" onclick="openProjectModal('Kopi & Ruang App', 'Mobile App UI/UX', 'A cafe discovery and table reservation mobile app crafted for specialty coffee lovers. Features grid-based city guides, minimalist filters, and instant booking.', 'Figma, Prototyping, User Research')">
           <div class="work-thumb checkered-subtle">
             <span class="project-num">02</span>
             <div class="mockup-box">PHOTO</div>
@@ -138,13 +160,13 @@
           <div class="work-info">
             <span class="work-cat">INDUSTRY TALK 2</span>
             <h3>Muhammad Haziq</h3>
-            <p>Manager, Analytics Engineering, ORTECH <br><br> Tuesday, 24 November 2026 <br> N24, DK7</p>
+            <p>Manager, Analytics Engineering, ORTECH <br> <br> Tuesday, 24 November 2026 <br> N24, DK7</p>
             <span class="view-link">View Case Study &rarr;</span>
           </div>
         </article>
 
         <!-- Project 3 -->
-        <article class="work-card" onclick="openProjectModal('Project Retail 360', 'ORTECH Case Study', 'This is the case study presented in the industry talk Case Study: ORTECH by Muhammad Haziq, Manager, Analytics Engineering.', 'Data Engineering & Retail Analytics')">
+        <article class="work-card" onclick="openProjectModal('Atelier Grid Studio', 'Architecture Portfolio', 'An architectural showcase website utilizing Swiss-inspired modular grids, warm stone hues, and smooth scroll transitions to highlight spatial projects.', 'HTML5, CSS Grid, JavaScript')">
           <div class="work-thumb checkered-subtle">
             <span class="project-num">03</span>
             <div class="mockup-box">WEB DEVELOPMENT</div>
@@ -185,7 +207,7 @@
           <span class="edu-year">2026-Present</span>
           <h3>UNIVERSITY OF TECHNOLOGY MALAYSIA (UTM)</h3>
           <p class="edu-school">Bachelor in Computer Science (Data Engineering) with Honours</p>
-          <p class="edu-desc">University, Computer Science</p>
+          <p class="edu-desc">University, Computer Sciencer</p>
         </div>
       </div>
     </section>
@@ -245,75 +267,53 @@
     <div class="container footer-inner">
       <span>&copy; 2026 LUNA KHARISMA | SCST1133</span>
       <div class="footer-links">
-        <a href="https://www.linkedin.com/in/luna-kharisma-882980442/?trk=contact-info" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/lunakharisma/" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/luna-kharisma-882980442/?trk=contact-info">LinkedIn</a>
+        <a href="https://github.com/lunakharisma/">Github</a>
         <a href="#">Instagram</a>
         <a href="mailto:lunakharisma@graduate.utm.my">Email</a>
       </div>
     </div>
   </footer>
 
-  <!-- Official HTML5 Centered Contact Dialog -->
-  <dialog id="emailDialog" class="nude-dialog">
-    <div class="dialog-content">
-      <span class="tag">DIRECT CONTACT</span>
-      <h3>Get in Touch</h3>
-      <p>Drop me an email directly at:</p>
-      <div class="dialog-email">
-        lunakharisma@graduate.utm.my
-      </div>
-      <button type="button" class="btn-solid" onclick="document.getElementById('emailDialog').close()">Close</button>
-    </div>
-  </dialog>
-
   <!-- Project Case Study Modal -->
   <div class="modal-overlay" id="projectModal" onclick="closeModalOnBg(event, 'projectModal')">
     <div class="modal-box">
       <div class="box-header">
         <span class="tag" id="modalCategory">CATEGORY</span>
-        <button type="button" class="close-btn" onclick="closeModal('projectModal')">&times;</button>
+        <button class="close-btn" onclick="closeModal('projectModal')">&times;</button>
       </div>
       <div class="modal-body">
         <h2 id="modalTitle">Project Title</h2>
         <p id="modalDesc">Project description goes here.</p>
         <div class="modal-tools">
-          <strong>Focus:</strong> <span id="modalTools">SCST1133</span>
+          <strong>Tools Used:</strong> <span id="modalTools">Figma</span>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Contact Modal -->
+  <div class="modal-overlay" id="contactModal" onclick="closeModalOnBg(event, 'contactModal')">
+    <div class="modal-box">
+      <div class="box-header">
+        <span class="tag">GET IN TOUCH</span>
+        <button class="close-btn" onclick="closeModal('contactModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h2>Let’s collaborate.</h2>
+        <p>Have a project in mind or just want to say hello? Drop a message below.</p>
+        <form class="contact-form" onsubmit="handleFormSubmit(event)">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Your Email Address" required />
+          <textarea rows="4" placeholder="Tell me about your project..." required></textarea>
+          <button type="submit" class="btn-solid">Send Message</button>
+        </form>
+        <p id="formFeedback" class="form-feedback"></p>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // Draggable Student ID Card with Spring Physics
-    const card = document.getElementById('card');
-    const strap = document.getElementById('strap');
-    let dragging = false, sx = 0, sy = 0, x = 0, y = 0;
-
-    card.onpointerdown = e => {
-      dragging = true;
-      card.setPointerCapture(e.pointerId);
-      card.style.transition = strap.style.transition = 'none';
-      sx = e.clientX - x;
-      sy = e.clientY - y;
-    };
-
-    window.onpointermove = e => {
-      if (!dragging) return;
-      x = Math.max(-140, Math.min(180, e.clientX - sx));
-      y = Math.max(-50, Math.min(150, e.clientY - sy));
-      card.style.transform = `translate(${x}px, ${y}px) rotate(${-24 + x * 0.12}deg)`;
-      strap.style.transform = `rotate(${-26 + x * 0.15}deg) scaleY(${1 + y * 0.004})`;
-    };
-
-    window.onpointerup = () => {
-      if (!dragging) return;
-      dragging = false;
-      x = y = 0;
-      card.style.transition = strap.style.transition = 'transform 0.6s cubic-bezier(.22,1.5,.36,1)';
-      card.style.transform = 'translate(0, 0) rotate(-24deg)';
-      strap.style.transform = 'rotate(-26deg) scaleY(1)';
-    };
-
     // Mobile Menu Toggle
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
@@ -322,12 +322,16 @@
     });
 
     // Project Modal Functions
-    function openProjectModal(category, title, desc, tools) {
-      document.getElementById('modalCategory').textContent = category;
+    function openProjectModal(title, category, desc, tools) {
       document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalCategory').textContent = category;
       document.getElementById('modalDesc').textContent = desc;
       document.getElementById('modalTools').textContent = tools;
       document.getElementById('projectModal').classList.add('open');
+    }
+
+    function openContactModal() {
+      document.getElementById('contactModal').classList.add('open');
     }
 
     function closeModal(id) {
@@ -339,6 +343,89 @@
         closeModal(id);
       }
     }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const feedback = document.getElementById('formFeedback');
+      feedback.textContent = 'Thank you! Your message has been sent.';
+      e.target.reset();
+    }
+
+    // Kad Pelajar Boleh Tarik Panjang & Fleksibel + Tali Lanyard Melengkung
+    (function () {
+      const card = document.getElementById('studentIdCard');
+      const path = document.getElementById('lanyardPath');
+      const clip = document.getElementById('lanyardClip');
+      if (!card || !path || !clip) return;
+
+      let isDragging = false;
+      let startX = 0;
+      let startY = 0;
+      let dx = 0;
+      let dy = 0;
+      let animFrame = null;
+
+      function updateLanyard(x, y) {
+        // Titik sambungan tali mengikut tarikan kad
+        const anchorX = 60 + x * 0.45;
+        const anchorY = Math.max(85, 215 + y * 0.85);
+        const ctrlX = 60 + x * 0.25;
+        const ctrlY = Math.max(40, anchorY * 0.48);
+
+        path.setAttribute('d', `M 60 0 Q ${ctrlX} ${ctrlY} ${anchorX} ${anchorY}`);
+        clip.setAttribute('x1', anchorX);
+        clip.setAttribute('y1', anchorY - 4);
+        clip.setAttribute('x2', anchorX);
+        clip.setAttribute('y2', anchorY + 12);
+
+        const tilt = -14 + x * 0.14 - y * 0.03;
+        card.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${tilt}deg)`;
+      }
+
+      function springBack() {
+        cancelAnimationFrame(animFrame);
+        function step() {
+          dx *= 0.82;
+          dy *= 0.82;
+          updateLanyard(dx, dy);
+
+          if (Math.abs(dx) > 0.4 || Math.abs(dy) > 0.4) {
+            animFrame = requestAnimationFrame(step);
+          } else {
+            dx = 0;
+            dy = 0;
+            updateLanyard(0, 0);
+          }
+        }
+        animFrame = requestAnimationFrame(step);
+      }
+
+      card.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        cancelAnimationFrame(animFrame);
+        card.setPointerCapture(e.pointerId);
+        startX = e.clientX - dx;
+        startY = e.clientY - dy;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        // Julat tarikan panjang dan fleksibel ke kiri, kanan, dan bawah
+        const rawX = e.clientX - startX;
+        const rawY = e.clientY - startY;
+        dx = Math.max(-260, Math.min(340, rawX));
+        dy = Math.max(-60, Math.min(320, rawY));
+        updateLanyard(dx, dy);
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        springBack();
+      });
+
+      updateLanyard(0, 0);
+    })();
   </script>
 </body>
 </html>
