@@ -145,7 +145,7 @@ body {
 
 .lanyard-system {
   position: absolute;
-  top: -20px;
+  top: -4px;
   left: 16%;
   z-index: 30;
   display: flex;
@@ -161,7 +161,7 @@ body {
 }
 
 .student-id-card {
-  margin-top: -10px;
+  margin-top: -22px;
   width: 210px;
   background-color: var(--bg-card);
   border: 1.5px solid var(--border-taupe);
