@@ -1,28 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <body>
-  <div class="bg-floats" aria-hidden="true">
-    <span class="float-star s1">✦</span>
-    ...
-  </div>
-
-  <header class="navbar">...</header>
-  <section id="frontpage" class="front-stage">...</section>
-  <main class="container">...</main>
-  <footer class="footer">...</footer>
-</body>
-  <!-- Hiasan Bintang Kecil Terapung -->
-    <div class="bg-floats" aria-hidden="true">
-      <span class="float-star s1">✦</span>
-      <span class="float-star s2">✧</span>
-      <span class="float-star s3">✦</span>
-      <span class="float-star s4">✧</span>
-      <span class="float-star s5">✦</span>
-      <span class="float-star s6">✧</span>
-      <span class="float-star s5">✦</span>
-      <span class="float-star s5">✧</span>
-    </div>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LUNA KHARISMA | E-Portfolio</title>
@@ -34,6 +12,18 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
+  <!-- Hiasan Bintang Kecil Terapung (Full Page) -->
+  <div class="bg-floats" aria-hidden="true">
+    <span class="float-star s1">✦</span>
+    <span class="float-star s2">✧</span>
+    <span class="float-star s3">✦</span>
+    <span class="float-star s4">✧</span>
+    <span class="float-star s5">✦</span>
+    <span class="float-star s6">✧</span>
+    <span class="float-star s7">✦</span>
+    <span class="float-star s8">✧</span>
+  </div>
 
   <!-- Navigation Bar -->
   <header class="navbar">
@@ -51,15 +41,14 @@
   </header>
 
   <!-- FRONT PAGE (ATAS SEKALI) -->
-<section id="frontpage" class="front-stage">
+  <section id="frontpage" class="front-stage">
     <!-- Kad Pelajar Boleh Tarik -->
     <div class="lanyard-system">
       <svg class="lanyard-svg" viewBox="0 0 120 260" preserveAspectRatio="none" aria-hidden="true">
         <path id="lanyardPath" d="M 55 0 Q 55 62 55 138" fill="none" stroke="#8C6D56" stroke-width="10" stroke-linecap="round" />
         <line id="lanyardClip" x1="55" y1="134" x2="55" y2="148" stroke="#362D27" stroke-width="4" stroke-linecap="round" />
       </svg>
-      
-      
+
       <div class="student-id-card" id="studentIdCard" title="Pull it anywhere!">
         <div class="id-card-inner">
           <div class="id-face id-face-front">
@@ -89,6 +78,7 @@
         </div>
       </div>
     </div>
+
     <!-- Elemen Kolaj Sekitar -->
     <div class="collage-badge badge-tl anim-masuk delay-2">💻 <strong>Java &amp; C++</strong></div>
     <div class="collage-badge badge-tr anim-masuk delay-2">📊 <strong>Data Analytics</strong></div>
@@ -133,25 +123,23 @@
           </div>
           <div class="hero-actions">
             <a href="#work" class="btn-solid">Explore Work</a>
-
-            <!-- Butang Contact Me -->
             <button class="btn-solid" onclick="document.getElementById('emailDialog').showModal()">Contact Me</button>
-
-            <!-- Kotak Pop-up Rasmi HTML5 (Terus di Tengah Skrin) -->
-            <dialog id="emailDialog" class="nude-dialog">
-              <div class="dialog-content">
-                <span class="tag">DIRECT CONTACT</span>
-                <h3>Get in Touch</h3>
-                <p>Drop me an email directly at:</p>
-
-                <div class="dialog-email">
-                  lunakharisma@graduate.utm.my
-                </div>
-
-                <button class="btn-solid" onclick="document.getElementById('emailDialog').close()">Close</button>
-              </div>
-            </dialog>
           </div>
+
+          <!-- Kotak Pop-up Rasmi HTML5 (Terus di Tengah Skrin) -->
+          <dialog id="emailDialog" class="nude-dialog">
+            <div class="dialog-content">
+              <span class="tag">DIRECT CONTACT</span>
+              <h3>Get in Touch</h3>
+              <p>Drop me an email directly at:</p>
+
+              <div class="dialog-email">
+                lunakharisma@graduate.utm.my
+              </div>
+
+              <button class="btn-solid" onclick="document.getElementById('emailDialog').close()">Close</button>
+            </div>
+          </dialog>
         </div>
 
         <!-- KOD SELEPAS LETAK GAMBAR -->
