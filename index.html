@@ -29,7 +29,7 @@
   </header>
 
   <!-- FRONT PAGE (ATAS SEKALI) -->
-  <section id="frontpage" class="front-stage">
+<section id="frontpage" class="front-stage">
     <!-- Kad Pelajar Boleh Tarik -->
     <div class="lanyard-system">
       <svg class="lanyard-svg" viewBox="0 0 120 260" preserveAspectRatio="none" aria-hidden="true">
@@ -38,20 +38,34 @@
       </svg>
 
       <div class="student-id-card" id="studentIdCard" title="Tarik kad ini ke mana-mana!">
-        <div class="id-punch-hole"></div>
-        <div class="id-header-bar">UTM • DATA ENGINEERING</div>
-        <div class="id-profile">
-          <img src="gambar.PNG" alt="Luna Kharisma" class="id-photo" />
-          <div class="id-details">
-            <strong>LUNA KHARISMA</strong>
-            <span>BINTI UTOMO</span>
-            <small>CS • SCST1133</small>
+        <div class="id-card-inner">
+          <div class="id-face id-face-front">
+            <div class="id-punch-hole"></div>
+            <div class="id-header-bar">UTM • DATA ENGINEERING</div>
+            <div class="id-profile">
+              <img src="gambar.PNG" alt="Luna Kharisma" class="id-photo" />
+              <div class="id-details">
+                <strong>LUNA KHARISMA</strong>
+                <span>BINTI UTOMO</span>
+                <small>CS • SCST1133</small>
+              </div>
+            </div>
+            <div class="id-footer-strip">DRAG ME AROUND</div>
+          </div>
+
+          <div class="id-face id-face-back">
+            <div class="id-punch-hole"></div>
+            <div class="id-header-bar">UTM • BACK</div>
+            <div class="id-back-logo">
+              <img src="utm-logo.png" alt="Logo UTM" class="id-uni-img" onerror="this.style.display='none'" />
+              <strong>UTM</strong>
+              <small>UNIVERSITI TEKNOLOGI MALAYSIA</small>
+            </div>
+            <div class="id-footer-strip">RELEASE TO RETURN</div>
           </div>
         </div>
-        <div class="id-footer-strip">DRAG ME AROUND</div>
       </div>
     </div>
-
     <!-- Elemen Kolaj Sekitar -->
     <div class="collage-badge badge-tl anim-masuk delay-2">💻 <strong>Java &amp; C++</strong></div>
     <div class="collage-badge badge-tr anim-masuk delay-2">📊 <strong>Data Analytics</strong></div>
