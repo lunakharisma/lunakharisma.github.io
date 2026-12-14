@@ -359,7 +359,7 @@ body {
 
 .role-stack {
   position: absolute;
-  right: -75px;
+  right: -85px;
   top: 56%;
   background-color: var(--bg-card);
   border: 1px solid var(--border-taupe);
