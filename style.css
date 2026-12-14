@@ -3,55 +3,21 @@
    ========================================= */
 
 /* 1. Animasi masuk dari bawah (slide + fade in) */
-@keyframes animMasuk {
+/* Kekalkan kecondongan banner selepas animasi masuk */
+@keyframes animMasukBanner {
   0% {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(24px) rotate(-3deg);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) rotate(-3deg);
   }
 }
 
-.anim-masuk {
-  opacity: 0;
-  animation: animMasuk 0.7s ease-out forwards;
+.front-banner.anim-masuk {
+  animation-name: animMasukBanner;
 }
-
-.delay-1 { animation-delay: 0.15s; }
-.delay-2 { animation-delay: 0.3s; }
-.delay-3 { animation-delay: 0.45s; }
-
-/* 2. Animasi terapung berulang */
-@keyframes animTerapung {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-/* Class untuk animasi masuk */
-.anim-masuk {
-  opacity: 0;
-  animation: animMasuk 0.7s ease-out forwards;
-}
-
-/* Kelewatan giliran masuk */
-.delay-1 {
-  animation-delay: 0.15s;
-}
-
-.delay-2 {
-  animation-delay: 0.3s;
-}
-
-.delay-3 {
-  animation-delay: 0.45s;
-}
-
 /* Class untuk animasi terapung berulang */
 .anim-terapung {
   animation: animTerapung 2.8s ease-in-out infinite;
