@@ -178,7 +178,62 @@ body {
   cursor: grabbing;
   box-shadow: 0 20px 36px rgba(54, 45, 39, 0.2);
 }
+ .student-id-card {
+  margin-top: -10px;
+  width: 210px;
+  min-height: 158px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  perspective: 800px;
+  transform: rotate(-14deg);
+  will-change: transform;
+}
+.student-id-card:active { cursor: grabbing; }
 
+.id-card-inner {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.id-face {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-taupe);
+  border-radius: 14px;
+  padding: 10px 12px 12px;
+  backface-visibility: hidden;
+  box-shadow: 0 14px 28px rgba(54, 45, 39, 0.14);
+}
+
+.id-face-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.id-back-logo {
+  background: var(--bg-nude);
+  border: 1px solid var(--border-taupe);
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+}
+
+.id-uni-img {
+  display: block;
+  max-height: 44px;
+  margin: 0 auto 4px;
+  object-fit: contain;
+}
+
+.id-back-logo strong { display: block; font-size: 1rem; letter-spacing: 0.08em; }
+.id-back-logo small { display: block; font-size: 0.56rem; color: var(--text-muted); }
 .id-punch-hole {
   width: 30px;
   height: 6px;
