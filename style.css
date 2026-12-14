@@ -36,15 +36,15 @@
 }
 
 .delay-1 {
-  animation-delay: 0.12s;
+  animation-delay: 0.25s;
 }
 
 .delay-2 {
-  animation-delay: 0.24s;
+  animation-delay: 0.30s;
 }
 
 .delay-3 {
-  animation-delay: 0.36s;
+  animation-delay: 0.75s;
 }
 
 /* Class untuk animasi terapung berulang */
