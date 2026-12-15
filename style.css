@@ -209,20 +209,24 @@ body {
   height: 195px;
   overflow: visible;
   pointer-events: none;
+  display: block;
 }
 
 .student-id-card {
-  margin-top: -28px;
+  /* Rapatkan hujung bawah tali dengan lubang/atas kad */
+  margin-top: -18px;
   width: 210px;
   min-height: 158px;
   cursor: grab;
   user-select: none;
   touch-action: none;
   perspective: 800px;
+
+  /* Putar dari bahagian atas tengah supaya tak terpisah dari tali */
+  transform-origin: 50% 0%;
   transform: rotate(-14deg);
   will-change: transform;
 }
-
 .student-id-card:active {
   cursor: grabbing;
 }
