@@ -213,7 +213,6 @@ body {
 }
 
 .student-id-card {
-  /* Rapatkan lubang kad tepat pada hujung klip y=148 dalam SVG */
   margin-top: -12px;
   width: 210px;
   min-height: 158px;
@@ -227,6 +226,7 @@ body {
   transform: rotate(-14deg);
   will-change: transform;
 }
+
 .student-id-card:active {
   cursor: grabbing;
 }
@@ -401,6 +401,7 @@ body {
   background-color: var(--bg-nude);
 }
 
+/* 4 kotak terapung pada front page */
 .collage-badge {
   position: absolute;
   background-color: var(--bg-card);
@@ -409,20 +410,12 @@ body {
   border-radius: 14px;
   font-size: 0.82rem;
   z-index: 10;
+  opacity: 1;
   animation:
-    animMasuk 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0.75s) backwards,
-    badgeFloat 4.6s ease-in-out var(--float-delay, 0s) infinite,
+    badgeFloat 4.4s ease-in-out var(--float-delay, 0s) infinite,
     badgeNeon 3.4s ease-in-out var(--neon-delay, 0s) infinite alternate;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   will-change: transform, box-shadow;
-}
-
-.collage-badge.delay-2 {
-  --enter-delay: 0.75s;
-}
-
-.collage-badge.delay-3 {
-  --enter-delay: 1s;
 }
 
 .badge-tl {
@@ -463,10 +456,10 @@ body {
 
 @keyframes badgeFloat {
   0%, 100% {
-    translate: 0 0;
+    transform: translateY(0px);
   }
   50% {
-    translate: 0 -8px;
+    transform: translateY(-9px);
   }
 }
 
@@ -488,7 +481,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .collage-badge {
     animation: none !important;
-    translate: 0 0 !important;
+    transform: translateY(0px) !important;
     box-shadow: 0 8px 18px rgba(54, 45, 39, 0.06) !important;
   }
 }
@@ -1155,9 +1148,10 @@ body {
     border-bottom: none;
   }
 
-  .collage-badge {
-    display: none;
-  }
+  .badge-tl { top: 14%; left: 4%; }
+  .badge-tr { top: 14%; right: 4%; }
+  .badge-bl { bottom: 16%; left: 4%; }
+  .badge-br { bottom: 16%; right: 4%; }
 }
 
 @media (max-width: 680px) {
@@ -1198,6 +1192,16 @@ body {
   .student-id-card {
     width: 185px;
   }
+
+  .collage-badge {
+    font-size: 0.72rem;
+    padding: 7px 12px;
+  }
+
+  .badge-tl { top: 12%; left: 3%; }
+  .badge-tr { top: 12%; right: 3%; }
+  .badge-bl { bottom: 14%; left: 3%; }
+  .badge-br { bottom: 14%; right: 3%; }
 }
 
 /* Keadaan awal sebelum masuk ke skrin */
