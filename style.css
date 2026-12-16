@@ -412,7 +412,7 @@ body {
   z-index: 10;
   opacity: 1;
   animation:
-    badgeFloat 3s ease-in-out var(--float-delay, 0s) infinite,
+    badgeFloat 3.8s ease-in-out var(--float-delay, 0s) infinite,
     badgeNeon 2.8s ease-in-out var(--neon-delay, 0s) infinite alternate;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   will-change: transform, box-shadow;
