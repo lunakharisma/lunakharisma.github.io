@@ -404,18 +404,94 @@ body {
 .collage-badge {
   position: absolute;
   background-color: var(--bg-card);
-  border: 1px solid var(--border-taupe);
+  border: 1px solid rgba(168, 124, 100, 0.75);
   padding: 10px 16px;
   border-radius: 14px;
   font-size: 0.82rem;
-  box-shadow: 0 8px 18px rgba(54, 45, 39, 0.06);
   z-index: 10;
+  animation:
+    animMasuk 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0.75s) backwards,
+    badgeFloat 4.6s ease-in-out var(--float-delay, 0s) infinite,
+    badgeNeon 3.4s ease-in-out var(--neon-delay, 0s) infinite alternate;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  will-change: transform, box-shadow;
 }
 
-.badge-tl { top: 23%; left: 15%; }
-.badge-tr { top: 15%; right: 4%; }
-.badge-bl { bottom: 18%; left: 5%; }
-.badge-br { bottom: 20%; right: 5%; }
+.collage-badge.delay-2 {
+  --enter-delay: 0.75s;
+}
+
+.collage-badge.delay-3 {
+  --enter-delay: 1s;
+}
+
+.badge-tl {
+  top: 23%;
+  left: 15%;
+  --float-delay: 0.75s;
+  --neon-delay: 0s;
+}
+
+.badge-tr {
+  top: 15%;
+  right: 4%;
+  --float-delay: 1.85s;
+  --neon-delay: -0.9s;
+}
+
+.badge-bl {
+  bottom: 18%;
+  left: 5%;
+  --float-delay: 3.1s;
+  --neon-delay: -1.7s;
+}
+
+.badge-br {
+  bottom: 20%;
+  right: 5%;
+  --float-delay: 4.2s;
+  --neon-delay: -2.5s;
+}
+
+.collage-badge:hover {
+  border-color: var(--accent-terracotta);
+  box-shadow:
+    0 0 10px rgba(235, 175, 115, 0.55),
+    0 0 22px rgba(168, 124, 100, 0.35),
+    0 8px 18px rgba(54, 45, 39, 0.1);
+}
+
+@keyframes badgeFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes badgeNeon {
+  0% {
+    box-shadow:
+      0 0 6px rgba(226, 164, 106, 0.24),
+      0 0 14px rgba(168, 124, 100, 0.14),
+      0 8px 18px rgba(54, 45, 39, 0.06);
+  }
+  100% {
+    box-shadow:
+      0 0 11px rgba(238, 178, 118, 0.48),
+      0 0 24px rgba(168, 124, 100, 0.28),
+      0 10px 20px rgba(54, 45, 39, 0.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collage-badge {
+    animation: none !important;
+    translate: 0 0 !important;
+    box-shadow: 0 8px 18px rgba(54, 45, 39, 0.06) !important;
+  }
+}
 
 .scroll-next {
   position: absolute;
@@ -1123,7 +1199,6 @@ body {
     width: 185px;
   }
 }
-
 
 /* Keadaan awal sebelum masuk ke skrin */
 .reveal-on-scroll {
