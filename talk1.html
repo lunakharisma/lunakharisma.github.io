@@ -28,27 +28,63 @@
         <span class="tag">INDUSTRY TALK 1</span>
         <span class="coords">SCST1133</span>
       </div>
+
       <div class="about-grid">
         <div class="about-text">
           <h1>Creative Thinking — Dr. Zahari Othman</h1>
           <p>
             I attended an industry talk on Creative Thinking by Dr. Zahari Othman, where I gained valuable knowledge and learned many new things. The session helped me to understand the importance of creative, critical and metacognition thinking especially in Computer Science and Data Engineering.
           </p>
-          <div class="hero-actions">
-            <a href="index.html#work" class="btn-solid">Back to Projects</a>
-          </div>
         </div>
+
         <div class="portrait-frame">
           <div class="portrait-img-box">
-            <img src="images/talk1_Poster.webp" alt="Poster Industry Talk 1" />
+            <!-- Tambah id dan class zoomable -->
+            <img id="posterImg" class="zoomable-img" src="images/talk1_Poster.webp" alt="Poster Industry Talk 1" />
           </div>
           <div class="portrait-caption">
-            <span>POSTER</span>
+            <span>POSTER (CLICK TO ZOOM)</span>
             <span>↑</span>
           </div>
         </div>
       </div>
+
+      <!-- Dipindahkan ke bawah -->
+      <div class="hero-actions bottom-action">
+        <a href="index.html#work" class="btn-solid">← Back to Projects</a>
+      </div>
     </section>
   </main>
+
+  <!-- Modal / Lightbox untuk gambar zoom -->
+  <div id="imgModal" class="img-modal">
+    <span class="close-modal">&times;</span>
+    <img class="modal-content" id="zoomedImg" alt="Zoomed Poster">
+  </div>
+
+  <script>
+    const modal = document.getElementById("imgModal");
+    const posterImg = document.getElementById("posterImg");
+    const zoomedImg = document.getElementById("zoomedImg");
+    const closeBtn = document.querySelector(".close-modal");
+
+    // Bila gambar ditekan, buka modal
+    posterImg.onclick = function() {
+      modal.style.display = "flex";
+      zoomedImg.src = this.src;
+    }
+
+    // Tutup bila tekan butang X
+    closeBtn.onclick = function() {
+      modal.style.display = "none";
+    }
+
+    // Tutup bila tekan kawasan gelap di luar gambar
+    modal.onclick = function(e) {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
 </body>
 </html>
