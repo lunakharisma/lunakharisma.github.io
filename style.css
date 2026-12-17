@@ -106,13 +106,6 @@
 .s7 { top: 44%; left: 16%;   font-size: 2.1rem; animation-delay: -2.7s; animation-duration: 5.6s; }
 .s8 { top: 42%; right: 15%;  font-size: 2.3rem; animation-delay: -1.5s; animation-duration: 6.2s; }
 
-@media (prefers-reduced-motion: reduce) {
-  .float-star {
-    animation: none !important;
-    opacity: 0.45;
-  }
-}
-
 /* Class untuk animasi terapung berulang */
 @keyframes animTerapung {
   0%, 100% {
@@ -135,18 +128,6 @@
 .anim-hover:hover {
   transform: translateY(-5px);
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
-}
-
-/* Hormati tetapan kurangkan gerakan */
-@media (prefers-reduced-motion: reduce) {
-  .anim-masuk,
-  .anim-terapung,
-  .anim-hover {
-    animation: none !important;
-    transition: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
 }
 
 /* =========================================
@@ -568,14 +549,6 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .collage-badge {
-    animation: none !important;
-    transform: translateY(0px) !important;
-    box-shadow: 0 8px 18px rgba(54, 45, 39, 0.06) !important;
-  }
-}
-
 .scroll-next {
   position: absolute;
   bottom: 22px;
@@ -811,6 +784,12 @@ body {
   color: var(--text-muted);
   font-size: 1rem;
   margin-bottom: 28px;
+}
+
+/* Besarkan sedikit teks "I attended..." sebelah poster */
+.about-text p.talk-lead-text {
+  font-size: 1.14rem;
+  line-height: 1.75;
 }
 
 .about-meta {
@@ -1260,24 +1239,17 @@ body {
   transform: translateY(0);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .reveal-on-scroll,
-  .reveal-on-scroll.is-visible {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-}
-
 /* =========================================
-   INDUSTRY TALK DETAILS & ZOOM MODAL
+   INDUSTRY TALK DETAILS, REFLECTION, PHOTOS & ZOOM MODAL
    ========================================= */
-.talk-details-box {
+.talk-details-box,
+.talk-reflection-box {
   margin-top: 24px;
   margin-bottom: 48px;
 }
 
-.talk-info-body {
+.talk-info-body,
+.reflection-body {
   padding: 36px 40px;
   background-color: var(--bg-card);
 }
@@ -1355,6 +1327,65 @@ body {
   margin-top: 2.5rem;
   display: flex;
   justify-content: center;
+}
+
+/* Reflection & Photos Taken */
+.reflection-text-block p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+
+.photos-taken-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.photos-taken-head .coords {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.photos-taken-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.photo-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-taupe);
+  padding: 12px;
+}
+
+.photo-card-box {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-sand);
+}
+
+.photo-card-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-card figcaption {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 10px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
 }
 
 /* Cursor kanta pembesar bila hover pada gambar */
@@ -1447,6 +1478,16 @@ body {
   .badge-br { bottom: 16%; right: 4%; }
 }
 
+@media (max-width: 768px) {
+  .reflection-body {
+    padding: 24px 18px;
+  }
+
+  .photos-taken-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 680px) {
   .menu-toggle {
     display: block;
@@ -1506,5 +1547,36 @@ body {
     grid-template-columns: 78px 1fr;
     gap: 10px;
     padding: 9px 12px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION (SINGLE CONSOLIDATED BLOCK)
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  .float-star,
+  .anim-masuk,
+  .anim-terapung,
+  .anim-hover,
+  .collage-badge {
+    animation: none !important;
+  }
+
+  .collage-badge {
+    transform: translateY(0px) !important;
+    box-shadow: 0 8px 18px rgba(54, 45, 39, 0.06) !important;
+  }
+
+  .anim-hover,
+  .reveal-on-scroll,
+  .reveal-on-scroll.is-visible {
+    transition: none !important;
+  }
+
+  .anim-masuk,
+  .reveal-on-scroll,
+  .reveal-on-scroll.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
