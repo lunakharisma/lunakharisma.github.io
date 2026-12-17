@@ -23,6 +23,7 @@
   </header>
 
   <main class="container">
+    <!-- Kotak 1: Ringkasan & Poster -->
     <section class="grid-box section-block">
       <div class="box-header">
         <span class="tag">INDUSTRY TALK 1</span>
@@ -39,66 +40,59 @@
 
         <div class="portrait-frame">
           <div class="portrait-img-box">
-            <!-- Tambah id dan class zoomable -->
             <img id="posterImg" class="zoomable-img" src="images/talk1_Poster.webp" alt="Poster Industry Talk 1" />
           </div>
           <div class="portrait-caption">
-            <span>POSTER</span>
+            <span>POSTER (CLICK TO ZOOM)</span>
             <span>↑</span>
           </div>
         </div>
       </div>
-<!-- Bahagian kad info ala glassmorphism + buka PDF -->
-<section class="grid-box section-block talk-details-box">
-  <div class="box-header">
-    <span class="tag">INDUSTRY TALK 01</span>
-    <span class="coords">TALK DETAILS &amp; REPORT</span>
-  </div>
+    </section>
 
-  <div class="talk-info-body">
-    <h2 class="talk-ref-title">Creative Thinking</h2>
-    <p class="talk-ref-speaker">Dr Zahari Othman</p>
-    <p class="talk-ref-role">Director, Center for Teaching Thinking &amp; Innovation (CenT-TI)</p>
-
-    <hr class="nude-divider" />
-
-    <dl class="talk-meta-list">
-      <div class="talk-meta-item">
-        <dt>DATE</dt>
-        <dd>3 November 2026</dd>
+    <!-- Kotak 2: Maklumat Talk & Satu Butang Report PDF -->
+    <section class="grid-box section-block talk-details-box">
+      <div class="box-header">
+        <span class="tag">INDUSTRY TALK 01</span>
+        <span class="coords">TALK DETAILS &amp; REPORT</span>
       </div>
-      <div class="talk-meta-item">
-        <dt>TIME</dt>
-        <dd>10 am to 6 pm</dd>
-      </div>
-      <div class="talk-meta-item">
-        <dt>VENUE</dt>
-        <dd>BK1, Block N28</dd>
-      </div>
-    </dl>
 
-    <hr class="nude-divider" />
+      <div class="talk-info-body">
+        <h2 class="talk-ref-title">Creative Thinking</h2>
+        <p class="talk-ref-speaker">Dr Zahari Othman</p>
+        <p class="talk-ref-role">Director, Center for Teaching Thinking &amp; Innovation (CenT-TI)</p>
 
-    <!-- Tukar path fail PDF mengikut folder sebenar kau -->
-    <div class="hero-actions">
-      <a href="report/industry_talk1.pdf" target="_blank" rel="noopener noreferrer" class="btn-solid">
-        OPEN MY REPORT →
-      </a>
-    </div>
-  </div>
-</section>
+        <hr class="nude-divider" />
 
-    <!-- Tukar 'report/industry_talk1.pdf' ikut nama/folder fail PDF kau -->
-    <a href="reports/industry_talk1.pdf" target="_blank" rel="noopener noreferrer" class="btn-report">
-      OPEN MY REPORT <span aria-hidden="true">→</span>
-    </a>
-  </div>
-</section>
-      <!-- Dipindahkan ke bawah -->
-      <div class="hero-actions bottom-action">
-        <a href="index.html#work" class="btn-solid">← Back to Projects</a>
+        <dl class="talk-meta-list">
+          <div class="talk-meta-item">
+            <dt>DATE</dt>
+            <dd>3 November 2026</dd>
+          </div>
+          <div class="talk-meta-item">
+            <dt>TIME</dt>
+            <dd>10 am to 6 pm</dd>
+          </div>
+          <div class="talk-meta-item">
+            <dt>VENUE</dt>
+            <dd>BK1, Block N28</dd>
+          </div>
+        </dl>
+
+        <hr class="nude-divider" />
+
+        <div class="hero-actions">
+          <a href="report/industry_talk1.pdf" target="_blank" rel="noopener noreferrer" class="btn-solid">
+            OPEN MY REPORT →
+          </a>
+        </div>
       </div>
     </section>
+
+    <!-- Butang kembali di bahagian bawah -->
+    <div class="hero-actions bottom-action">
+      <a href="index.html#work" class="btn-solid">← Back to Projects</a>
+    </div>
   </main>
 
   <!-- Modal / Lightbox untuk gambar zoom -->
@@ -113,23 +107,20 @@
     const zoomedImg = document.getElementById("zoomedImg");
     const closeBtn = document.querySelector(".close-modal");
 
-    // Bila gambar ditekan, buka modal
     posterImg.onclick = function() {
       modal.style.display = "flex";
       zoomedImg.src = this.src;
-    }
+    };
 
-    // Tutup bila tekan butang X
     closeBtn.onclick = function() {
       modal.style.display = "none";
-    }
+    };
 
-    // Tutup bila tekan kawasan gelap di luar gambar
     modal.onclick = function(e) {
       if (e.target === modal) {
         modal.style.display = "none";
       }
-    }
+    };
   </script>
 </body>
 </html>
