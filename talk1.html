@@ -33,7 +33,7 @@
       <div class="about-grid">
         <div class="about-text">
           <h1>Creative Thinking — Dr. Zahari Othman</h1>
-          <p>
+          <p class="talk-lead-text">
             I attended an industry talk on Creative Thinking by Dr. Zahari Othman, where I gained valuable knowledge and learned many new things. The session helped me to understand the importance of creative, critical and metacognition thinking especially in Computer Science and Data Engineering.
           </p>
         </div>
@@ -89,28 +89,81 @@
       </div>
     </section>
 
+    <!-- Kotak 3: Reflection & Photos Taken (gaya sama macam atas) -->
+    <section class="grid-box section-block talk-reflection-box">
+      <div class="box-header">
+        <span class="tag">REFLECTION &amp; PHOTOS TAKEN</span>
+        <span class="coords">INDUSTRY TALK 01</span>
+      </div>
+
+      <div class="reflection-body">
+        <div class="reflection-text-block">
+          <span class="talk-eyebrow">KEY REFLECTION</span>
+          <h2 class="talk-ref-title">Personal Takeaway</h2>
+          <p>
+            From this industry talk, I learned that creative thinking is important in Computer Science and Data Engineering because it allows us to develop innovative solutions, explore new ideas, and find different ways to solve complex problems. I will focus on improving my technical skills, especially in programming, data analysis and problem-solving. I also plan to gain more practical experience by working on projects and participating in workshops. I believe that the next 4 years are not just about earning a degree, but also about building myself into a creative thinker, a critical problem-solver, and a competent future data engineer.
+          </p>
+        </div>
+
+        <hr class="nude-divider" />
+
+        <div class="photos-taken-block">
+          <div class="photos-taken-head">
+            <span class="talk-eyebrow">PHOTOS TAKEN</span>
+            <span class="coords">CLICK PHOTO TO ZOOM</span>
+          </div>
+
+          <!-- Tukar nama fail gambar ikut folder images/ kau -->
+          <div class="photos-taken-grid">
+            <figure class="photo-card">
+              <div class="photo-card-box">
+                <img class="zoomable-img" src="images/talk1_photo1.webp" alt="Industry Talk 1 Photo 1" />
+              </div>
+              <figcaption>
+                <span>PHOTO 01</span>
+                <span>↑</span>
+              </figcaption>
+            </figure>
+
+            <figure class="photo-card">
+              <div class="photo-card-box">
+                <img class="zoomable-img" src="images/talk1_photo2.webp" alt="Industry Talk 1 Photo 2" />
+              </div>
+              <figcaption>
+                <span>PHOTO 02</span>
+                <span>↑</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Butang kembali di bahagian bawah -->
     <div class="hero-actions bottom-action">
       <a href="index.html#work" class="btn-solid">← Back to Projects</a>
     </div>
   </main>
 
-  <!-- Modal / Lightbox untuk gambar zoom -->
+  <!-- Modal / Lightbox untuk gambar zoom (poster + photos taken) -->
   <div id="imgModal" class="img-modal">
     <span class="close-modal">&times;</span>
-    <img class="modal-content" id="zoomedImg" alt="Zoomed Poster">
+    <img class="modal-content" id="zoomedImg" alt="Zoomed Image">
   </div>
 
   <script>
     const modal = document.getElementById("imgModal");
-    const posterImg = document.getElementById("posterImg");
+    const zoomableImages = document.querySelectorAll(".zoomable-img");
     const zoomedImg = document.getElementById("zoomedImg");
     const closeBtn = document.querySelector(".close-modal");
 
-    posterImg.onclick = function() {
-      modal.style.display = "flex";
-      zoomedImg.src = this.src;
-    };
+    zoomableImages.forEach((img) => {
+      img.onclick = function() {
+        modal.style.display = "flex";
+        zoomedImg.src = this.src;
+        zoomedImg.alt = this.alt;
+      };
+    });
 
     closeBtn.onclick = function() {
       modal.style.display = "none";
