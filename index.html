@@ -43,9 +43,9 @@
     <!-- Kad Pelajar Boleh Tarik -->
     <div class="lanyard-system">
       <svg class="lanyard-svg" viewBox="0 0 120 150" aria-hidden="true">
-  <path id="lanyardPath" d="M 60 0 Q 60 65 60 138" fill="none" stroke="#8C6D56" stroke-width="10" stroke-linecap="round" />
-  <line id="lanyardClip" x1="60" y1="134" x2="60" y2="148" stroke="#362D27" stroke-width="4" stroke-linecap="round" />
-</svg>
+        <path id="lanyardPath" d="M 60 0 Q 60 65 60 138" fill="none" stroke="#8C6D56" stroke-width="10" stroke-linecap="round" />
+        <line id="lanyardClip" x1="60" y1="134" x2="60" y2="148" stroke="#362D27" stroke-width="4" stroke-linecap="round" />
+      </svg>
 
       <div class="student-id-card" id="studentIdCard" title="Pull it anywhere!">
         <div class="id-card-inner">
@@ -122,7 +122,7 @@
           </div>
           <div class="hero-actions">
             <a href="#work" class="btn-solid">Explore Work</a>
-            <button class="btn-solid" onclick="document.getElementById('emailDialog').showModal()">Contact Me</button>
+            <button type="button" class="btn-solid" onclick="document.getElementById('emailDialog').showModal()">Contact Me</button>
           </div>
 
           <!-- Kotak Pop-up Rasmi HTML5 (Terus di Tengah Skrin) -->
@@ -136,7 +136,7 @@
                 lunakharisma@graduate.utm.my
               </div>
 
-              <button class="btn-solid" onclick="document.getElementById('emailDialog').close()">Close</button>
+              <button type="button" class="btn-solid" onclick="document.getElementById('emailDialog').close()">Close</button>
             </div>
           </dialog>
         </div>
@@ -162,7 +162,7 @@
 
       <div class="work-grid">
         <!-- Project 1 -->
-        <article class="work-card" onclick="openProjectModal('Creative Thinking ⋅˚₊‧ 𐙚 ', 'INDUSTRY TALK 1', 'I attended an industry talk on Creative Thinking by Dr. Zahari Othman, where I gained valuable knowledge and learned many new things. The session helped me to understand the importance of creative, critical and metacognition thinking especially in Computer Science and Data Engineering.', 'View details')">
+        <article class="work-card">
           <div class="work-thumb checkered-subtle">
             <span class="project-num">01</span>
             <img src="images/creativeThinking.png" alt="Industry Talk 1 - Dr. Zahari Othman" class="work-img" />
@@ -171,12 +171,12 @@
             <span class="work-cat">INDUSTRY TALK 1</span>
             <h3>Dr. Zahari Othman</h3>
             <p>Director, Centre for Teaching Thinking &amp; Innovation (CenT-TI) <br> <br> Tuesday, 3 November 2026 <br> N28, BK1</p>
-           <span class="work-cat">VIEW CASE STUDY ➜ </span>
+            <button type="button" class="work-cat view-case-btn" onclick="openProjectModal('Creative Thinking ⋅˚₊‧ 𐙚 ', 'INDUSTRY TALK 1', 'I attended an industry talk on Creative Thinking by Dr. Zahari Othman, where I gained valuable knowledge and learned many new things. The session helped me to understand the importance of creative, critical and metacognition thinking especially in Computer Science and Data Engineering.', 'View details')">VIEW CASE STUDY ➜</button>
           </div>
         </article>
 
         <!-- Project 2 -->
-        <article class="work-card" onclick="openProjectModal('OR Tech ✧₊⁺🕯⋆.', 'INDUSTRY TALK 2', 'I attended an industry talk on OR Tech by Muhammad Haziq, Manager, Analytics Engineering, ORTECH. I learned many new things from this talk especially the importance steps to solve a project.', 'View details')">
+        <article class="work-card">
           <div class="work-thumb checkered-subtle">
             <span class="project-num">02</span>
             <img src="images/ORTech.jpg" alt="Industry Talk 2 - Muhammad Haziq" class="work-img" />
@@ -185,12 +185,12 @@
             <span class="work-cat">INDUSTRY TALK 2</span>
             <h3>Muhammad Haziq</h3>
             <p>Manager, Analytics Engineering, ORTECH <br> <br> Tuesday, 24 November 2026 <br> N24, DK7</p>
-            <span class="work-cat">VIEW CASE STUDY ➜ </span>
+            <button type="button" class="work-cat view-case-btn" onclick="openProjectModal('OR Tech ✧₊⁺🕯⋆.', 'INDUSTRY TALK 2', 'I attended an industry talk on OR Tech by Muhammad Haziq, Manager, Analytics Engineering, ORTECH. I learned many new things from this talk especially the importance steps to solve a project.', 'View details')">VIEW CASE STUDY ➜</button>
           </div>
         </article>
 
         <!-- Project 3 -->
-        <article class="work-card" onclick="openProjectModal('Project Retail 360 ִ ࣪𖤐', 'ORTECH Case Study', 'This is the case study presented in the industry talk Case Study: ORTECH by Muhammad Haziq, Manager, Analytics Engineering.', 'ORTECH • Analytics Engineering')">
+        <article class="work-card">
           <div class="work-thumb checkered-subtle">
             <span class="project-num">03</span>
             <img src="images/project360.jpg" alt="Project Retail 360" class="work-img" />
@@ -199,7 +199,7 @@
             <span class="work-cat">ORTECH Case Study</span>
             <h3>Project Retail 360</h3>
             <p>This is the case study presented in the industry talk Case Study: ORTECH by Muhammad Haziq, Manager, Analytics Engineering</p>
-                       <span class="work-cat">VIEW CASE STUDY ➜ </span>
+            <button type="button" class="work-cat view-case-btn" onclick="openProjectModal('Project Retail 360 ִ ࣪𖤐', 'ORTECH Case Study', 'This is the case study presented in the industry talk Case Study: ORTECH by Muhammad Haziq, Manager, Analytics Engineering.', 'ORTECH • Analytics Engineering')">VIEW CASE STUDY ➜</button>
           </div>
         </article>
       </div>
@@ -214,6 +214,9 @@
 
       <div class="edu-grid">
         <div class="edu-cell">
+          <div class="edu-thumb checkered-subtle">
+            <img src="images/smkSultanIbrahim.jpg" alt="SMK Sultan Ibrahim, Kulai" class="edu-img" />
+          </div>
           <span class="edu-year">2020-2024</span>
           <h3>SMK SULTAN IBRAHIM, KULAI</h3>
           <p class="edu-school">Science Stream 🧪</p>
@@ -221,6 +224,9 @@
         </div>
 
         <div class="edu-cell">
+          <div class="edu-thumb checkered-subtle">
+            <img src="images/kmj.jpg" alt="Johor Matriculation College (KMJ)" class="edu-img" />
+          </div>
           <span class="edu-year">2025-2026</span>
           <h3>JOHOR MATRICULATION COLLEGE (KMJ)</h3>
           <p class="edu-school">Physical Science 👩🏻‍🔬</p>
@@ -228,10 +234,13 @@
         </div>
 
         <div class="edu-cell">
+          <div class="edu-thumb checkered-subtle">
+            <img src="images/utm.jpg" alt="University of Technology Malaysia (UTM)" class="edu-img" />
+          </div>
           <span class="edu-year">2026-Present</span>
           <h3>UNIVERSITY OF TECHNOLOGY MALAYSIA (UTM)</h3>
           <p class="edu-school">Bachelor in Computer Science (Data Engineering) with Honours 💻</p>
-          <p class="edu-desc">University, Computer Sciencer</p>
+          <p class="edu-desc">University, Computer Science</p>
         </div>
       </div>
     </section>
@@ -304,7 +313,7 @@
     <div class="modal-box">
       <div class="box-header">
         <span class="tag" id="modalCategory">CATEGORY</span>
-        <button class="close-btn" onclick="closeModal('projectModal')">&times;</button>
+        <button type="button" class="close-btn" onclick="closeModal('projectModal')">&times;</button>
       </div>
       <div class="modal-body">
         <h2 id="modalTitle">Project Title</h2>
@@ -321,7 +330,7 @@
     <div class="modal-box">
       <div class="box-header">
         <span class="tag">GET IN TOUCH</span>
-        <button class="close-btn" onclick="closeModal('contactModal')">&times;</button>
+        <button type="button" class="close-btn" onclick="closeModal('contactModal')">&times;</button>
       </div>
       <div class="modal-body">
         <h2>Let’s collaborate.</h2>
