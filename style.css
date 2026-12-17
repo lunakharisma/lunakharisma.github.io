@@ -418,8 +418,20 @@ body {
   background-color: var(--bg-card);
   border: 1px solid var(--border-taupe);
   border-radius: 12px;
-  overflow: hidden;
+  overflow: visible;
   box-shadow: 0 10px 24px rgba(54, 45, 39, 0.1);
+}
+
+.cursor-icon {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 3px 6px rgba(54, 45, 39, 0.2));
+  pointer-events: none;
+  z-index: 5;
+  animation: animTerapung 2.4s ease-in-out infinite;
 }
 
 .role-stack span {
