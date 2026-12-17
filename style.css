@@ -1362,3 +1362,59 @@ body {
     transition: none !important;
   }
 }
+/* Kedudukan butang Back to Projects di bawah */
+.bottom-action {
+  margin-top: 2.5rem;
+  display: flex;
+  justify-content: center; /* tukar ke 'flex-start' kalau nak rapat kiri */
+}
+
+/* Cursor kanta pembesar bila hover pada gambar */
+.zoomable-img {
+  cursor: zoom-in;
+  transition: transform 0.3s ease;
+}
+
+.zoomable-img:hover {
+  transform: scale(1.02);
+}
+
+/* Background gelap (Lightbox Modal) */
+.img-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.85);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Saiz gambar bila dah zoom */
+.modal-content {
+  max-width: 90%;
+  max-height: 90vh;
+  border-radius: 6px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  object-fit: contain;
+}
+
+/* Butang pangkah (X) */
+.close-modal {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: #f5efe6;
+  font-size: 40px;
+  font-weight: 300;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.close-modal:hover {
+  color: #ffffff;
+}
