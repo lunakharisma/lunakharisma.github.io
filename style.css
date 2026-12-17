@@ -462,15 +462,6 @@ body {
     0 8px 18px rgba(54, 45, 39, 0.1);
 }
 
-@keyframes badgeFloat {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-9px);
-  }
-}
-
 @keyframes badgeNeon {
   0% {
     box-shadow:
@@ -807,7 +798,7 @@ body {
 
 .work-card {
   border-right: 1px solid var(--border-taupe);
-  cursor: pointer;
+  cursor: default;
   transition: background-color 0.25s ease;
   display: flex;
   flex-direction: column;
@@ -878,6 +869,26 @@ body {
   margin-bottom: 6px;
 }
 
+.view-case-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: auto;
+  margin-bottom: 0;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  text-align: left;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.view-case-btn:hover {
+  color: var(--text-espresso);
+  transform: translateX(3px);
+}
+
 .work-info h3 {
   font-family: var(--font-serif);
   font-size: 1.55rem;
@@ -908,14 +919,38 @@ body {
 .edu-cell {
   padding: 28px 24px;
   border-right: 1px solid var(--border-taupe);
+  display: flex;
+  flex-direction: column;
 }
 
 .edu-cell:last-child {
   border-right: none;
 }
 
+.edu-thumb {
+  height: 175px;
+  border: 1px solid var(--border-taupe);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edu-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border-taupe);
+  display: block;
+}
+
 .edu-year {
   display: inline-block;
+  align-self: flex-start;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
