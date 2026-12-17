@@ -1323,10 +1323,62 @@ body {
   align-items: center;
 }
 
+/* Ruang bahagian bawah & kedudukan butang Back to Projects */
 .bottom-action {
   margin-top: 2.5rem;
+  margin-bottom: 5.5rem;
   display: flex;
   justify-content: center;
+}
+
+/* Besarkan sikit + efek glow & terapung pada butang bawah */
+.bottom-action .btn-solid {
+  padding: 14px 30px;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  border-radius: 10px;
+  border-color: rgba(168, 124, 100, 0.75);
+  box-shadow:
+    0 0 12px rgba(235, 175, 115, 0.35),
+    0 0 24px rgba(168, 124, 100, 0.22),
+    0 10px 20px rgba(54, 45, 39, 0.14);
+  animation:
+    terapungButangBawah 3.4s ease-in-out infinite,
+    glowButangBawah 2.6s ease-in-out infinite alternate;
+  will-change: transform, box-shadow;
+}
+
+.bottom-action .btn-solid:hover {
+  background-color: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
+  box-shadow:
+    0 0 16px rgba(238, 178, 118, 0.6),
+    0 0 30px rgba(168, 124, 100, 0.4),
+    0 12px 24px rgba(54, 45, 39, 0.18);
+}
+
+@keyframes terapungButangBawah {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes glowButangBawah {
+  0% {
+    box-shadow:
+      0 0 8px rgba(226, 164, 106, 0.25),
+      0 0 16px rgba(168, 124, 100, 0.16),
+      0 8px 18px rgba(54, 45, 39, 0.12);
+  }
+  100% {
+    box-shadow:
+      0 0 16px rgba(238, 178, 118, 0.55),
+      0 0 30px rgba(168, 124, 100, 0.34),
+      0 12px 22px rgba(54, 45, 39, 0.16);
+  }
 }
 
 /* Reflection & Photos Taken */
@@ -1558,13 +1610,18 @@ body {
   .anim-masuk,
   .anim-terapung,
   .anim-hover,
-  .collage-badge {
+  .collage-badge,
+  .bottom-action .btn-solid {
     animation: none !important;
   }
 
   .collage-badge {
     transform: translateY(0px) !important;
     box-shadow: 0 8px 18px rgba(54, 45, 39, 0.06) !important;
+  }
+
+  .bottom-action .btn-solid {
+    transform: translateY(0px) !important;
   }
 
   .anim-hover,
