@@ -124,7 +124,7 @@
             </div>
           </div>
           <div class="hero-actions">
-            <a href="#education" class="btn-solid">Explore Education</a>
+            <a href="#work" class="btn-solid">Explore Work</a>
             <button type="button" class="btn-solid" onclick="document.getElementById('emailDialog').showModal()">Contact Me</button>
           </div>
 
@@ -214,7 +214,7 @@
             <span class="work-cat">INDUSTRY TALK 1</span>
             <h3>Dr. Zahari Othman</h3>
             <p>Director, Centre for Teaching Thinking &amp; Innovation (CenT-TI) <br> <br> Tuesday, 3 November 2026 <br> N28, BK1</p>
-            <button type="button" class="work-cat view-case-btn" onclick="openProjectModal('Creative Thinking ⋅˚₊‧ 𐙚 ', 'INDUSTRY TALK 1', 'I attended an industry talk on Creative Thinking by Dr. Zahari Othman, where I gained valuable knowledge and learned many new things. The session helped me to understand the importance of creative, critical and metacognition thinking especially in Computer Science and Data Engineering.', 'View details')">VIEW CASE STUDY ➜</button>
+            <button type="button" class="work-cat view-case-btn" onclick="openProjectModal('Creative Thinking ⋅˚₊‧ 𐙚 ', 'INDUSTRY TALK 1', 'I attended an industry talk on Creative Thinking by Dr. Zahari Othman, where I gained valuable knowledge and learned many new things. The session helped me to understand the importance of creative, critical and metacognition thinking especially in Computer Science and Data Engineering.', 'View details', 'talk1.html')">VIEW CASE STUDY ➜</button>
           </div>
         </article>
 
@@ -228,7 +228,7 @@
             <span class="work-cat">INDUSTRY TALK 2</span>
             <h3>Muhammad Haziq</h3>
             <p>Manager, Analytics Engineering, ORTECH <br> <br> Tuesday, 24 November 2026 <br> N24, DK7</p>
-            <button type="button" class="work-cat view-case-btn" onclick="openProjectModal('OR Tech ✧₊⁺🕯⋆.', 'INDUSTRY TALK 2', 'I attended an industry talk on OR Tech by Muhammad Haziq, Manager, Analytics Engineering, ORTECH. I learned many new things from this talk especially the importance steps to solve a project.', 'View details')">VIEW CASE STUDY ➜</button>
+            <button type="button" class="work-cat view-case-btn" onclick="openProjectModal('OR Tech ✧₊⁺🕯⋆.', 'INDUSTRY TALK 2', 'I attended an industry talk on OR Tech by Muhammad Haziq, Manager, Analytics Engineering, ORTECH. I learned many new things from this talk especially the importance steps to solve a project.', 'View details', 'talk2.html')">VIEW CASE STUDY ➜</button>
           </div>
         </article>
 
@@ -242,7 +242,7 @@
             <span class="work-cat">ORTECH Case Study</span>
             <h3>Project Retail 360</h3>
             <p>This is the case study presented in the industry talk Case Study: ORTECH by Muhammad Haziq, Manager, Analytics Engineering</p>
-            <button type="button" class="work-cat view-case-btn" onclick="openProjectModal('Project Retail 360 ִ ࣪𖤐', 'ORTECH Case Study', 'This is the case study presented in the industry talk Case Study: ORTECH by Muhammad Haziq, Manager, Analytics Engineering.', 'ORTECH • Analytics Engineering')">VIEW CASE STUDY ➜</button>
+            <button type="button" class="work-cat view-case-btn" onclick="openProjectModal('Project Retail 360 ִ ࣪𖤐', 'ORTECH Case Study', 'This is the case study presented in the industry talk Case Study: ORTECH by Muhammad Haziq, Manager, Analytics Engineering.', 'ORTECH • Analytics Engineering', 'retail360.html')">VIEW CASE STUDY ➜</button>
           </div>
         </article>
       </div>
@@ -321,9 +321,10 @@
       <div class="modal-body">
         <h2 id="modalTitle">Project Title</h2>
         <p id="modalDesc">Project description goes here.</p>
-        <div class="modal-tools">
-          <strong>Tools Used:</strong> <span id="modalTools">Figma</span>
+        <div class="modal-tools" style="margin-bottom: 18px;">
+          <strong>Details:</strong> <span id="modalTools">View details</span>
         </div>
+        <a id="modalPageLink" href="talk1.html" class="btn-solid">View Full Page (Poster &amp; Report) →</a>
       </div>
     </div>
   </div>
@@ -358,11 +359,15 @@
     });
 
     // Project Modal Functions
-    function openProjectModal(title, category, desc, tools) {
+    function openProjectModal(title, category, desc, tools, pageUrl) {
       document.getElementById('modalTitle').textContent = title;
       document.getElementById('modalCategory').textContent = category;
       document.getElementById('modalDesc').textContent = desc;
       document.getElementById('modalTools').textContent = tools;
+      const linkEl = document.getElementById('modalPageLink');
+      if (linkEl && pageUrl) {
+        linkEl.href = pageUrl;
+      }
       document.getElementById('projectModal').classList.add('open');
     }
 
