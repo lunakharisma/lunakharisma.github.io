@@ -358,21 +358,59 @@ body {
 
 .front-banner {
   position: relative;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-taupe);
+  background: linear-gradient(
+    135deg,
+    rgba(250, 247, 243, 0.56) 0%,
+    rgba(239, 230, 220, 0.34) 55%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  outline: 1px solid rgba(198, 179, 162, 0.55);
   padding: 26px 56px;
+  border-radius: 18px;
   transform: rotate(-3deg);
-  box-shadow: 0 16px 36px rgba(54, 45, 39, 0.08);
+  box-shadow:
+    0 18px 38px rgba(54, 45, 39, 0.1),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 2px rgba(168, 124, 100, 0.18);
   z-index: 15;
+  overflow: visible;
+}
+
+.front-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.12) 42%,
+    transparent 68%
+  );
+  pointer-events: none;
 }
 
 .front-banner h1 {
+  position: relative;
   font-size: clamp(2.2rem, 5.8vw, 4.6rem);
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: var(--text-espresso);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(54, 45, 39, 0.72) 48%,
+    rgba(168, 124, 100, 0.85) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 2px 6px rgba(255, 255, 255, 0.75))
+    drop-shadow(0 8px 16px rgba(54, 45, 39, 0.14));
 }
-
 .role-stack {
   position: absolute;
   right: -85px;
