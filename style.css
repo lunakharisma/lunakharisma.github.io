@@ -424,28 +424,28 @@ body {
 
 .role-stack span:first-child {
   position: relative;
-  background-color: var(--bg-nude);
+  background-color: var(--text-espresso);
+  color: var(--bg-cream);
   font-weight: 700;
-  color: var(--text-espresso);
   border-radius: 11px 11px 0 0;
-  box-shadow: inset 0 0 0 2.5px var(--text-espresso);
+  border-bottom: 1px solid var(--text-espresso);
   animation: studentPress 2.4s ease-in-out infinite;
 }
 
 @keyframes studentPress {
   0%, 40%, 100% {
-    background-color: var(--bg-nude);
-    box-shadow: inset 0 0 0 2.5px var(--text-espresso);
+    background-color: var(--text-espresso);
+    color: var(--bg-cream);
     transform: scale(1);
   }
   50% {
-    background-color: var(--bg-sand);
-    box-shadow: inset 0 0 0 3px var(--accent-terracotta);
+    background-color: #241D19;
+    color: var(--bg-card);
     transform: scale(0.96);
   }
   60% {
-    background-color: var(--bg-nude);
-    box-shadow: inset 0 0 0 2.5px var(--text-espresso);
+    background-color: var(--text-espresso);
+    color: var(--bg-cream);
     transform: scale(1);
   }
 }
