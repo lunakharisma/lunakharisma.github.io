@@ -147,11 +147,12 @@ body {
   font-family: var(--font-sans);
   color: var(--text-espresso);
   background-color: var(--bg-cream);
-  /* Subtle Checkered / Graph-Paper Grid Background */
+  /* Subtle Checkered / Graph-Paper Grid Background (pegun semasa scroll) */
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 32px 32px;
+  background-attachment: fixed;
   line-height: 1.6;
   overflow-x: hidden;
 }
@@ -578,6 +579,7 @@ body {
     linear-gradient(-45deg, transparent 75%, var(--bg-sand) 75%);
   background-size: 36px 36px;
   background-position: 0 0, 0 18px, 18px -18px, -18px 0;
+  background-attachment: fixed;
 }
 
 .checkered-subtle {
@@ -1237,6 +1239,10 @@ body {
 .reveal-on-scroll.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+.photos-taken-grid .photo-card:nth-child(2) {
+  transition-delay: 0.14s;
 }
 
 /* =========================================
