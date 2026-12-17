@@ -422,18 +422,61 @@ body {
   box-shadow: 0 10px 24px rgba(54, 45, 39, 0.1);
 }
 
-.cursor-icon {
-  position: absolute;
-  top: -12px;
-  right: -12px;
-  width: 24px;
-  height: 24px;
-  filter: drop-shadow(0 3px 6px rgba(54, 45, 39, 0.2));
-  pointer-events: none;
-  z-index: 5;
-  animation: animTerapung 2.4s ease-in-out infinite;
+.role-stack span:first-child {
+  position: relative;
+  background-color: var(--bg-nude);
+  font-weight: 800;
+  color: var(--text-espresso);
+  border-radius: 11px 11px 0 0;
+  box-shadow: inset 0 0 0 1.5px var(--accent-terracotta);
+  animation: studentPress 2.4s ease-in-out infinite;
 }
 
+.role-stack span:last-child {
+  border-bottom: none;
+  border-radius: 0 0 11px 11px;
+}
+
+/* Cursor arrow betul-betul menekan bahagian Student */
+.cursor-icon {
+  position: absolute;
+  top: 12px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  transform-origin: 4px 3px; /* pangkal hujung anak panah */
+  filter: drop-shadow(0 3px 6px rgba(54, 45, 39, 0.25));
+  pointer-events: none;
+  z-index: 5;
+  animation: cursorClick 2.4s ease-in-out infinite;
+}
+
+@keyframes cursorClick {
+  0%, 40%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-3px, 2px) scale(0.88);
+  }
+  60% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes studentPress {
+  0%, 40%, 100% {
+    background-color: var(--bg-nude);
+    transform: scale(1);
+  }
+  50% {
+    background-color: var(--bg-sand);
+    transform: scale(0.96);
+  }
+  60% {
+    background-color: var(--bg-nude);
+    transform: scale(1);
+  }
+}
 .role-stack span {
   display: block;
   padding: 9px 20px;
