@@ -24,7 +24,7 @@
 
   <main class="container">
     <!-- Kotak 1: Ringkasan & Poster -->
-    <section class="grid-box section-block">
+    <section class="grid-box section-block anim-masuk">
       <div class="box-header">
         <span class="tag">INDUSTRY TALK 1</span>
         <span class="coords">SCST1133</span>
@@ -50,8 +50,8 @@
       </div>
     </section>
 
-    <!-- Kotak 2: Maklumat Talk & Satu Butang Report PDF -->
-    <section class="grid-box section-block talk-details-box">
+    <!-- Kotak 2: Maklumat Talk & Butang Report PDF / LinkedIn -->
+    <section class="grid-box section-block talk-details-box reveal-on-scroll">
       <div class="box-header">
         <span class="tag">INDUSTRY TALK 01</span>
         <span class="coords">TALK DETAILS &amp; REPORT</span>
@@ -81,16 +81,15 @@
 
         <hr class="nude-divider" />
 
-<div class="hero-actions talk-actions">
-  <a href="report/industry_talk1.pdf" target="_blank" rel="noopener noreferrer" class="btn-solid">View My Report ➜</a>
-  <a href="https://lnkd.in/p/gDJ8xCgQ" target="_blank" rel="noopener noreferrer" class="btn-outline">View Post LinkedIn ➜</a>
-</div>
+        <div class="hero-actions talk-actions">
+          <a href="report/industry_talk1.pdf" target="_blank" rel="noopener noreferrer" class="btn-solid">View My Report ➜</a>
+          <a href="https://lnkd.in/p/gDJ8xCgQ" target="_blank" rel="noopener noreferrer" class="btn-outline">View Post LinkedIn ➜</a>
         </div>
       </div>
     </section>
 
     <!-- Kotak 3: Reflection & Photos Taken (gaya sama macam atas) -->
-    <section class="grid-box section-block talk-reflection-box">
+    <section class="grid-box section-block talk-reflection-box reveal-on-scroll">
       <div class="box-header">
         <span class="tag">REFLECTION &amp; PHOTOS TAKEN</span>
         <span class="coords">INDUSTRY TALK 01</span>
@@ -115,7 +114,7 @@
 
           <!-- Tukar nama fail gambar ikut folder images/ kau -->
           <div class="photos-taken-grid">
-            <figure class="photo-card">
+            <figure class="photo-card reveal-on-scroll">
               <div class="photo-card-box">
                 <img class="zoomable-img" src="images/photo_talk1.jpg" alt="Industry Talk 1 Photo 1" />
               </div>
@@ -125,7 +124,7 @@
               </figcaption>
             </figure>
 
-            <figure class="photo-card">
+            <figure class="photo-card reveal-on-scroll">
               <div class="photo-card-box">
                 <img class="zoomable-img" src="images/photo2_talk1.jpg" alt="Industry Talk 1 Photo 2" />
               </div>
@@ -140,7 +139,7 @@
     </section>
 
     <!-- Butang kembali di bahagian bawah -->
-    <div class="hero-actions bottom-action">
+    <div class="hero-actions bottom-action reveal-on-scroll">
       <a href="index.html#work" class="btn-solid">← Back to Projects</a>
     </div>
   </main>
@@ -174,6 +173,21 @@
         modal.style.display = "none";
       }
     };
+
+    const revealItems = document.querySelectorAll(".reveal-on-scroll");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+    );
+
+    revealItems.forEach((item) => observer.observe(item));
   </script>
 </body>
 </html>
