@@ -1245,6 +1245,165 @@ body {
 }
 
 /* =========================================
+   SCROLL REVEAL ANIMATION
+   ========================================= */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll,
+  .reveal-on-scroll.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   INDUSTRY TALK DETAILS & ZOOM MODAL
+   ========================================= */
+.talk-details-box {
+  margin-top: 24px;
+  margin-bottom: 48px;
+}
+
+.talk-info-body {
+  padding: 36px 40px;
+  background-color: var(--bg-card);
+}
+
+.talk-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent-terracotta);
+  margin-bottom: 8px;
+}
+
+.talk-ref-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text-espresso);
+  margin-bottom: 8px;
+}
+
+.talk-ref-speaker {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-espresso);
+  margin-bottom: 4px;
+}
+
+.talk-ref-role {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.nude-divider {
+  border: 0;
+  border-top: 1px solid var(--border-taupe);
+  margin: 24px 0;
+}
+
+.talk-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.talk-meta-item {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 10px 14px;
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-taupe);
+}
+
+.talk-meta-item dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.talk-meta-item dd {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-espresso);
+}
+
+.talk-actions {
+  align-items: center;
+}
+
+.bottom-action {
+  margin-top: 2.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* Cursor kanta pembesar bila hover pada gambar */
+.zoomable-img {
+  cursor: zoom-in;
+  transition: transform 0.3s ease;
+}
+
+.zoomable-img:hover {
+  transform: scale(1.02);
+}
+
+/* Lightbox Modal */
+.img-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background-color: rgba(54, 45, 39, 0.85);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  max-width: 90%;
+  max-height: 90vh;
+  border-radius: 8px;
+  border: 2px solid var(--border-taupe);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  object-fit: contain;
+}
+
+.close-modal {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: var(--bg-cream);
+  font-size: 40px;
+  font-weight: 300;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.close-modal:hover {
+  color: #ffffff;
+}
+
+/* =========================================
    RESPONSIVE DESIGN
    ========================================= */
 @media (max-width: 900px) {
@@ -1338,109 +1497,14 @@ body {
   .badge-br { bottom: 14%; right: 3%; }
 }
 
-/* Keadaan awal sebelum masuk ke skrin */
-.reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
+@media (max-width: 640px) {
+  .talk-info-body {
+    padding: 24px 18px;
+  }
 
-/* Bila elemen kelihatan di skrin semasa scroll */
-.reveal-on-scroll.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Hormati tetapan kurangkan gerakan */
-@media (prefers-reduced-motion: reduce) {
-  .reveal-on-scroll,
-  .reveal-on-scroll.is-visible {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+  .talk-meta-item {
+    grid-template-columns: 78px 1fr;
+    gap: 10px;
+    padding: 9px 12px;
   }
 }
-/* Kedudukan butang Back to Projects di bawah */
-.bottom-action {
-  margin-top: 2.5rem;
-  display: flex;
-  justify-content: center; /* tukar ke 'flex-start' kalau nak rapat kiri */
-}
-
-/* Cursor kanta pembesar bila hover pada gambar */
-.zoomable-img {
-  cursor: zoom-in;
-  transition: transform 0.3s ease;
-}
-
-.zoomable-img:hover {
-  transform: scale(1.02);
-}
-
-/* Background gelap (Lightbox Modal) */
-.img-modal {
-  display: none;
-  position: fixed;
-  z-index: 9999;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.85);
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-/* Saiz gambar bila dah zoom */
-.modal-content {
-  max-width: 90%;
-  max-height: 90vh;
-  border-radius: 6px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
-  object-fit: contain;
-}
-
-/* Butang pangkah (X) */
-.close-modal {
-  position: absolute;
-  top: 20px;
-  right: 30px;
-  color: #f5efe6;
-  font-size: 40px;
-  font-weight: 300;
-  cursor: pointer;
-  line-height: 1;
-}
-
-.close-modal:hover {
-  color: #ffffff;
-}
-
-  
-/* Butang gradient "OPEN MY REPORT ->" */
-.btn-report {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.95rem 2rem;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #e79c84 0%, #c85f79 100%);
-  color: #111111;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-decoration: none;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.btn-report:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(200, 95, 121, 0.35);
-}
-
-/* Responsive untuk skrin telefon */
-@media (max-width: 640px) {
-  v
