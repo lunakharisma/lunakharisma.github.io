@@ -1,1 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industry Talk 2 | Poster &amp; Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html#frontpage" class="brand">← BACK TO HOME</a>
+      <nav class="nav-links">
+        <a href="index.html#frontpage">Home</a>
+        <a href="index.html#about">About Me</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#work">Project</a>
+      </nav>
+    </div>
+  </header>
 
+  <main class="container">
+    <!-- Kotak 1: Ringkasan & Poster -->
+    <section class="grid-box section-block">
+      <div class="box-header">
+        <span class="tag">INDUSTRY TALK 2</span>
+        <span class="coords">SCST1133</span>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <h1>OR Tech — Muhammad Haziq 🚀</h1>
+          <p class="talk-lead-text">
+            I attended an industry talk on OR Tech by Muhammad Haziq, Manager, Analytics Engineering, ORTECH. I learned many new things from this talk especially the importance steps to solve a project.
+          </p>
+        </div>
+
+        <div class="portrait-frame">
+          <div class="portrait-img-box">
+            <img id="posterImg" class="zoomable-img" src="images/talk2_Poster.webp" alt="Poster Industry Talk 2" />
+          </div>
+          <div class="portrait-caption">
+            <span>POSTER (CLICK TO ZOOM)</span>
+            <span>↑</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kotak 2: Maklumat Talk & Butang Report PDF / LinkedIn -->
+    <section class="grid-box section-block talk-details-box">
+      <div class="box-header">
+        <span class="tag">INDUSTRY TALK 02</span>
+        <span class="coords">TALK DETAILS &amp; REPORT</span>
+      </div>
+
+      <div class="talk-info-body">
+        <h2 class="talk-ref-title">ᴏʀ ᴛᴇᴄʜ ✧₊⁺🕯⋆.</h2>
+        <p class="talk-ref-speaker">Muhammad Haziq</p>
+        <p class="talk-ref-role">Manager, Analytics Engineering, ORTECH</p>
+
+        <hr class="nude-divider" />
+
+        <dl class="talk-meta-list">
+          <div class="talk-meta-item">
+            <dt>DATE</dt>
+            <dd>Tuesday, 24 November 2026</dd>
+          </div>
+          <div class="talk-meta-item">
+            <dt>VENUE</dt>
+            <dd>N24, DK7</dd>
+          </div>
+        </dl>
+
+        <hr class="nude-divider" />
+
+        <div class="hero-actions talk-actions">
+          <a href="report/industry_talk2.pdf" target="_blank" rel="noopener noreferrer" class="btn-solid">View My Report ➜</a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-outline">View Post LinkedIn ➜</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kotak 3: Reflection & Photos Taken (gaya sama macam atas) -->
+    <section class="grid-box section-block talk-reflection-box">
+      <div class="box-header">
+        <span class="tag">REFLECTION &amp; PHOTOS TAKEN</span>
+        <span class="coords">INDUSTRY TALK 02</span>
+      </div>
+
+      <div class="reflection-body">
+        <div class="reflection-text-block">
+          <span class="talk-eyebrow">KEY REFLECTION</span>
+          <h2 class="talk-ref-title">SELF REFLECTION</h2>
+          <p>
+            Write your self-reflection here based on Muhammad Haziq's session on OR Tech—such as how structured project-solving steps help break down problems clearly, how analytics engineering connects data with practical decisions, and how you plan to apply these takeaways in your studies and upcoming projects.
+          </p>
+        </div>
+
+        <hr class="nude-divider" />
+
+        <div class="photos-taken-block">
+          <div class="photos-taken-head">
+            <span class="talk-eyebrow">PHOTOS TAKEN</span>
+            <span class="coords">📸📸</span>
+          </div>
+
+          <!-- Tukar nama fail gambar ikut folder images/ kau -->
+          <div class="photos-taken-grid">
+            <figure class="photo-card">
+              <div class="photo-card-box">
+                <img class="zoomable-img" src="images/photo_talk2.jpg" alt="Industry Talk 2 Photo 1" />
+              </div>
+              <figcaption>
+                <span>PHOTO 01</span>
+                <span>↑</span>
+              </figcaption>
+            </figure>
+
+            <figure class="photo-card">
+              <div class="photo-card-box">
+                <img class="zoomable-img" src="images/photo2_talk2.jpg" alt="Industry Talk 2 Photo 2" />
+              </div>
+              <figcaption>
+                <span>PHOTO 02</span>
+                <span>↑</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Butang kembali di bahagian bawah -->
+    <div class="hero-actions bottom-action">
+      <a href="index.html#work" class="btn-solid">← Back to Projects</a>
+    </div>
+  </main>
+
+  <!-- Modal / Lightbox untuk gambar zoom (poster + photos taken) -->
+  <div id="imgModal" class="img-modal">
+    <span class="close-modal">&times;</span>
+    <img class="modal-content" id="zoomedImg" alt="Zoomed Image">
+  </div>
+
+  <script>
+    const modal = document.getElementById("imgModal");
+    const zoomableImages = document.querySelectorAll(".zoomable-img");
+    const zoomedImg = document.getElementById("zoomedImg");
+    const closeBtn = document.querySelector(".close-modal");
+
+    zoomableImages.forEach((img) => {
+      img.onclick = function() {
+        modal.style.display = "flex";
+        zoomedImg.src = this.src;
+        zoomedImg.alt = this.alt;
+      };
+    });
+
+    closeBtn.onclick = function() {
+      modal.style.display = "none";
+    };
+
+    modal.onclick = function(e) {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    };
+  </script>
+</body>
+</html>
