@@ -1,1 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 5 — Case Study</title>
+  <style>
+    :root {
+      --bg: #f6f1ec;
+      --surface: #fbf8f5;
+      --ink: #2b2420;
+      --muted: #6e6259;
+      --accent: #b8967d;
+      --border: #dfd4c9;
+      --grid-line: rgba(184, 150, 125, 0.14);
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .back-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .tag {
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 68ch;
+      font-size: 1rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .meta-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .meta-card span {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .meta-card strong {
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .section h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      font-size: 0.96rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      background: var(--ink);
+      color: var(--surface);
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .pdf-frame {
+      width: 100%;
+      height: 620px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #14110f;
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      display: block;
+      max-height: 540px;
+    }
+
+    .notes-list {
+      margin-top: 1rem;
+      padding-left: 1.25rem;
+      color: var(--muted);
+    }
+
+    .notes-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero, .section {
+        padding: 1.4rem;
+      }
+
+      .pdf-frame {
+        height: 430px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <a class="back-link" href="index.html#projects">&larr; Back to Portfolio</a>
+      <span class="tag">Project 05 &bull; Case Study</span>
+    </header>
+
+    <section class="hero">
+      <h1>Project 5 Title</h1>
+      <p>
+        Tulis ringkasan case study kau kat sini — masalah yang diselesaikan, pendekatan reka bentuk atau sistem,
+        serta hasil utama yang dicapai.
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <span>Role</span>
+          <strong>UI/UX &amp; Developer</strong>
+        </div>
+        <div class="meta-card">
+          <span>Tools</span>
+          <strong>Figma, HTML/CSS</strong>
+        </div>
+        <div class="meta-card">
+          <span>Deliverables</span>
+          <strong>PDF Deck &amp; Walkthrough</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Case Study Video</h2>
+      </div>
+      <p class="section-desc">
+        Video walkthrough menunjukkan aliran kerja, interaksi utama, dan keputusan reka bentuk untuk Project 5.
+      </p>
+      <div class="video-wrapper">
+        <!-- Gantikan src dengan path video kau, contoh: assets/project5-casestudy.mp4 -->
+        <video controls preload="metadata" poster="assets/project5-poster.jpg">
+          <source src="assets/project5-casestudy.mp4" type="video/mp4" />
+          Browser kau tak menyokong tag video HTML5.
+        </video>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Case Study PDF</h2>
+        <a class="btn" href="assets/project5-casestudy.pdf" download>Download PDF</a>
+      </div>
+      <p class="section-desc">
+        Dokumentasi penuh termasuk research notes, wireframes, dan ringkasan evaluasi.
+      </p>
+      <!-- Gantikan src dengan path PDF kau -->
+      <iframe
+        class="pdf-frame"
+        src="assets/project5-casestudy.pdf"
+        title="Project 5 Case Study PDF"
+      ></iframe>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Key Takeaways</h2>
+      </div>
+      <p class="section-desc">
+        Tambah beberapa poin penting supaya pelawat boleh tangkap konteks projek dengan cepat walaupun tak sempat buka PDF.
+      </p>
+      <ul class="notes-list">
+        <li><strong>Problem:</strong> Terangkan isu utama pengguna atau konteks tugasan.</li>
+        <li><strong>Process:</strong> Ringkaskan langkah daripada kajian ke prototaip / implementasi.</li>
+        <li><strong>Outcome:</strong> Nyatakan penambahbaikan atau pembelajaran utama.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
