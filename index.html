@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LUNA KHARISMA | E-Portfolio</title>
+  <!-- Apply saved or system theme early (elak flash) -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('portfolio-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +24,6 @@
 
   <!-- Hiasan Bintang Kecil Terapung (Full Page) -->
   <div class="bg-floats" aria-hidden="true">
-    <div class="bg-spotlight" aria-hidden="true"></div>
     <span class="float-star s1">✦</span>
     <span class="float-star s2">✧</span>
     <span class="float-star s3">✦</span>
@@ -23,6 +31,9 @@
     <span class="float-star s7">✦</span>
     <span class="float-star s8">✧</span>
   </div>
+
+  <!-- Spotlight Mouse (Desktop) -->
+  <div class="bg-spotlight" aria-hidden="true"></div>
 
   <!-- Navigation Bar -->
   <header class="navbar">
@@ -35,7 +46,10 @@
         <a href="#work">Project</a>
         <a href="#skills">Skills</a>
       </nav>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle Light or Dark Mode">🌙 Dark</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+      </div>
     </div>
   </header>
 
@@ -349,6 +363,44 @@
   </div>
 
   <script>
+    // Theme Toggle (Light / Dark)
+    (function () {
+      const btn = document.getElementById('themeToggle');
+      if (!btn) return;
+
+      function syncLabel() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+      }
+
+      syncLabel();
+
+      btn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('portfolio-theme', next);
+        syncLabel();
+      });
+    })();
+
+    // Subtle Mouse Spotlight on Desktop
+    (function () {
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (!finePointer.matches || reducedMotion.matches) return;
+
+      let rafId = null;
+      window.addEventListener('pointermove', (e) => {
+        if (rafId) return;
+        rafId = requestAnimationFrame(() => {
+          document.documentElement.style.setProperty('--spot-x', `${e.clientX}px`);
+          document.documentElement.style.setProperty('--spot-y', `${e.clientY}px`);
+          rafId = null;
+        });
+      }, { passive: true });
+    })();
+
     // Mobile Menu Toggle
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
@@ -409,7 +461,6 @@
       let animFrame = null;
 
       function updateLanyard(x, y) {
-        // Tali memanjang dan melengkung lebih luwes mengikut seretan
         const anchorX = 55 + x * 0.45;
         const anchorY = Math.max(55, 138 + y * 0.65);
         const ctrlX = 55 + x * 0.28;
@@ -421,7 +472,6 @@
         clip.setAttribute('x2', anchorX);
         clip.setAttribute('y2', anchorY + 10);
 
-        // Kecondongan fleksibel ikut tarikan dan ayunan
         const swingAngle = -12 + x * 0.18 - y * 0.04;
         card.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${swingAngle}deg)`;
       }
@@ -436,7 +486,6 @@
         const damping = 0.85;
 
         function step() {
-          // Fizik spring + ayunan semula jadi selepas dilepaskan
           const ax = -stiffness * dx + vx * 0.14;
           const ay = -stiffness * dy + vy * 0.14;
 
@@ -490,7 +539,6 @@
         lastX = e.clientX;
         lastY = e.clientY;
 
-        // Julat lebih luas & fleksibel dalam 1 page
         const rawX = e.clientX - startX;
         const rawY = e.clientY - startY;
         dx = Math.max(-185, Math.min(230, rawX));
