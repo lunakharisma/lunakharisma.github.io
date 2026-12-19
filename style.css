@@ -643,6 +643,7 @@ main.container,
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   height: 68px;
 }
 
@@ -671,6 +672,30 @@ main.container,
 
 .nav-links a:hover {
   color: var(--accent-terracotta);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-toggle {
+  background: var(--bg-card);
+  color: var(--text-espresso);
+  border: 1px solid var(--border-taupe);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--bg-nude);
+  border-color: var(--accent-terracotta);
 }
 
 .menu-toggle {
@@ -1521,6 +1546,58 @@ main.container,
 
 .close-modal:hover {
   color: #ffffff;
+}
+
+/* =========================================
+   DARK MODE (WARM ESPRESSO / NUDE NIGHT)
+   ========================================= */
+html[data-theme="dark"] {
+  --bg-cream: #1C1714;
+  --bg-nude: #26201C;
+  --bg-sand: #322A25;
+  --bg-card: #221C19;
+  --border-taupe: #4B3F37;
+  --text-espresso: #F3EAE0;
+  --text-muted: #B8A89A;
+  --accent-terracotta: #C8967A;
+  --grid-line: rgba(200, 150, 122, 0.14);
+}
+
+html[data-theme="dark"] .navbar {
+  background-color: rgba(28, 23, 20, 0.92);
+}
+
+html[data-theme="dark"] .bg-spotlight {
+  background: radial-gradient(
+    420px circle at var(--spot-x) var(--spot-y),
+    rgba(200, 150, 122, 0.18) 0%,
+    rgba(168, 124, 100, 0.06) 45%,
+    transparent 72%
+  );
+}
+
+html[data-theme="dark"] .front-banner {
+  background: linear-gradient(
+    135deg,
+    rgba(34, 28, 25, 0.72) 0%,
+    rgba(50, 42, 37, 0.48) 55%,
+    rgba(28, 23, 20, 0.65) 100%
+  );
+  border-color: rgba(243, 234, 224, 0.22);
+  outline-color: rgba(200, 150, 122, 0.35);
+}
+
+html[data-theme="dark"] .front-banner h1 {
+  background: linear-gradient(
+    160deg,
+    #FFF9F2 0%,
+    #E6D5C5 52%,
+    #C8967A 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
 }
 
 /* =========================================
