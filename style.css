@@ -78,7 +78,6 @@
   z-index: 0;
 }
 
-/* Light mode spotlight */
 .bg-spotlight {
   position: fixed;
   inset: 0;
@@ -87,7 +86,7 @@
   pointer-events: none;
   z-index: 1;
   background: radial-gradient(
-    200px circle at var(--spot-x) var(--spot-y), /* <-- tukar sini */
+    200px circle at var(--spot-x) var(--spot-y),
     rgba(255, 250, 244, 0.58) 0%,
     rgba(235, 195, 162, 0.16) 42%,
     transparent 72%
@@ -923,7 +922,7 @@ main.container,
 }
 
 /* =========================================
-   02. SELECTED WORK SECTION
+   02. SELECTED WORK SECTION (3 COLUMNS)
    ========================================= */
 .work-grid {
   display: grid;
@@ -932,10 +931,15 @@ main.container,
 
 .work-card {
   border-right: 1px solid var(--border-taupe);
+  border-bottom: 1px solid var(--border-taupe);
   cursor: default;
   transition: background-color 0.25s ease;
   display: flex;
   flex-direction: column;
+}
+
+.work-card:nth-child(3n) {
+  border-right: none;
 }
 
 .work-card:last-child {
@@ -1570,7 +1574,7 @@ html[data-theme="dark"] .navbar {
 
 html[data-theme="dark"] .bg-spotlight {
   background: radial-gradient(
-    420px circle at var(--spot-x) var(--spot-y),
+    200px circle at var(--spot-x) var(--spot-y),
     rgba(200, 150, 122, 0.18) 0%,
     rgba(168, 124, 100, 0.06) 45%,
     transparent 72%
