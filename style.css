@@ -14,6 +14,10 @@
 
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+
+  /* Koordinat spotlight mouse (default tengah atas) */
+  --spot-x: 50%;
+  --spot-y: 28%;
 }
 
 /* 1. Animasi masuk dari bawah (slide + fade in) */
@@ -62,16 +66,32 @@
 }
 
 /* =========================================
-   FLOATING STARS DECORATION (FULL PAGE)
+   FLOATING STARS & SPOTLIGHT DECORATION
    ========================================= */
 .bg-floats {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   pointer-events: none;
+  z-index: 0;
+}
+
+.bg-spotlight {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
   z-index: 1;
+  background: radial-gradient(
+    420px circle at var(--spot-x) var(--spot-y),
+    rgba(255, 250, 244, 0.58) 0%,
+    rgba(235, 195, 162, 0.16) 42%,
+    transparent 72%
+  );
+  transition: opacity 0.3s ease;
 }
 
 .float-star {
@@ -131,7 +151,7 @@
 }
 
 /* =========================================
-   RESET & BASE STYLES (GRAPH PAPER BG)
+   RESET & BASE STYLES (FIXED GRAPH PAPER + GRAIN + GLOW)
    ========================================= */
 * {
   box-sizing: border-box;
@@ -147,14 +167,56 @@ body {
   font-family: var(--font-sans);
   color: var(--text-espresso);
   background-color: var(--bg-cream);
-  /* Subtle Checkered / Graph-Paper Grid Background (pegun semasa scroll) */
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-attachment: fixed;
   line-height: 1.6;
   overflow-x: hidden;
+  position: relative;
+}
+
+/* Layer background statik untuk semua device (termasuk iOS/Safari) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-color: var(--bg-cream);
+  background-image:
+    radial-gradient(circle at 15% 18%, rgba(168, 124, 100, 0.18) 0%, transparent 46%),
+    radial-gradient(circle at 86% 76%, rgba(215, 195, 174, 0.52) 0%, transparent 52%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  transform: translateZ(0);
+}
+
+/* Subtle paper grain + ambient breathing glow di atas grid */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.36) 0%, transparent 65%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 180px 180px;
+  animation: bgGlowPulse 7.5s ease-in-out infinite alternate;
+}
+
+@keyframes bgGlowPulse {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0.95;
+  }
+}
+
+.front-stage,
+main.container,
+.footer {
+  position: relative;
+  z-index: 2;
 }
 
 .container {
@@ -167,7 +229,6 @@ body {
    FRONT PAGE STAGE & FLEXIBLE STUDENT CARD
    ========================================= */
 .front-stage {
-  position: relative;
   max-width: 1160px;
   min-height: calc(100vh - 68px);
   margin: 0 auto;
@@ -499,33 +560,10 @@ body {
   }
 }
 
-.badge-tl {
-  top: 23%;
-  left: 15%;
-  --float-delay: 0.75s;
-  --neon-delay: 0s;
-}
-
-.badge-tr {
-  top: 15%;
-  right: 4%;
-  --float-delay: 1.85s;
-  --neon-delay: -0.9s;
-}
-
-.badge-bl {
-  bottom: 18%;
-  left: 5%;
-  --float-delay: 3.1s;
-  --neon-delay: -1.7s;
-}
-
-.badge-br {
-  bottom: 20%;
-  right: 5%;
-  --float-delay: 4.2s;
-  --neon-delay: -2.5s;
-}
+.badge-tl { top: 23%; left: 15%; --float-delay: 0.75s; --neon-delay: 0s; }
+.badge-tr { top: 15%; right: 4%; --float-delay: 1.85s; --neon-delay: -0.9s; }
+.badge-bl { bottom: 18%; left: 5%; --float-delay: 3.1s; --neon-delay: -1.7s; }
+.badge-br { bottom: 20%; right: 5%; --float-delay: 4.2s; --neon-delay: -2.5s; }
 
 .collage-badge:hover {
   border-color: var(--accent-terracotta);
@@ -579,7 +617,6 @@ body {
     linear-gradient(-45deg, transparent 75%, var(--bg-sand) 75%);
   background-size: 36px 36px;
   background-position: 0 0, 0 18px, 18px -18px, -18px 0;
-  background-attachment: fixed;
 }
 
 .checkered-subtle {
@@ -788,7 +825,6 @@ body {
   margin-bottom: 28px;
 }
 
-/* Besarkan sedikit teks "I attended..." sebelah poster */
 .about-text p.talk-lead-text {
   font-size: 1.14rem;
   line-height: 1.75;
@@ -1329,7 +1365,6 @@ body {
   align-items: center;
 }
 
-/* Ruang bahagian bawah & kedudukan butang Back to Projects */
 .bottom-action {
   margin-top: 2.5rem;
   margin-bottom: 5.5rem;
@@ -1337,7 +1372,6 @@ body {
   justify-content: center;
 }
 
-/* Besarkan sikit + efek glow & terapung pada butang bawah */
 .bottom-action .btn-solid {
   padding: 14px 30px;
   font-size: 0.95rem;
@@ -1387,7 +1421,6 @@ body {
   }
 }
 
-/* Reflection & Photos Taken */
 .reflection-text-block p {
   font-size: 1rem;
   line-height: 1.7;
@@ -1446,7 +1479,6 @@ body {
   color: var(--text-muted);
 }
 
-/* Cursor kanta pembesar bila hover pada gambar */
 .zoomable-img {
   cursor: zoom-in;
   transition: transform 0.3s ease;
@@ -1456,7 +1488,6 @@ body {
   transform: scale(1.02);
 }
 
-/* Lightbox Modal */
 .img-modal {
   display: none;
   position: fixed;
@@ -1608,38 +1639,41 @@ body {
   }
 }
 
+/* Matikan spotlight pada touch device supaya tak sangkut */
+@media (hover: none), (pointer: coarse) {
+  .bg-spotlight {
+    display: none;
+  }
+}
+
 /* =========================================
    REDUCED MOTION (SINGLE CONSOLIDATED BLOCK)
    ========================================= */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body::after,
+  .bg-spotlight,
   .float-star,
   .anim-masuk,
   .anim-terapung,
-  .anim-hover,
   .collage-badge,
+  .cursor-icon,
+  .role-stack span:first-child,
   .bottom-action .btn-solid {
     animation: none !important;
   }
 
-  .collage-badge {
-    transform: translateY(0px) !important;
-    box-shadow: 0 8px 18px rgba(54, 45, 39, 0.06) !important;
-  }
-
-  .bottom-action .btn-solid {
-    transform: translateY(0px) !important;
-  }
-
-  .anim-hover,
-  .reveal-on-scroll,
-  .reveal-on-scroll.is-visible {
-    transition: none !important;
+  .bg-spotlight {
+    display: none;
   }
 
   .anim-masuk,
-  .reveal-on-scroll,
-  .reveal-on-scroll.is-visible {
+  .reveal-on-scroll {
     opacity: 1 !important;
     transform: none !important;
+    transition: none !important;
   }
 }
