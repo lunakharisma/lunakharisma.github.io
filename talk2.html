@@ -4,21 +4,47 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Industry Talk 2 | Poster &amp; Report</title>
+  <!-- Apply saved or system theme early (elak flash) -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('portfolio-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Hiasan Bintang Kecil Terapung (Full Page) -->
+  <div class="bg-floats" aria-hidden="true">
+    <span class="float-star s1">✦</span>
+    <span class="float-star s2">✧</span>
+    <span class="float-star s3">✦</span>
+    <span class="float-star s4">✧</span>
+    <span class="float-star s7">✦</span>
+    <span class="float-star s8">✧</span>
+  </div>
+
+  <!-- Spotlight Mouse (Desktop) -->
+  <div class="bg-spotlight" aria-hidden="true"></div>
+
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html#frontpage" class="brand">← BACK TO HOME</a>
-      <nav class="nav-links">
+      <nav class="nav-links" id="navLinks">
         <a href="index.html#frontpage">Home</a>
         <a href="index.html#about">About Me</a>
         <a href="index.html#education">Education</a>
         <a href="index.html#work">Project</a>
       </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle Light or Dark Mode">🌙 Dark</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+      </div>
     </div>
   </header>
 
@@ -147,6 +173,60 @@
   </div>
 
   <script>
+    // Theme Toggle (Light / Dark) + sync lintas-tab
+    (function () {
+      const btn = document.getElementById('themeToggle');
+      if (!btn) return;
+
+      function syncLabel() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+      }
+
+      syncLabel();
+
+      btn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('portfolio-theme', next);
+        syncLabel();
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'portfolio-theme' && e.newValue) {
+          document.documentElement.setAttribute('data-theme', e.newValue);
+          syncLabel();
+        }
+      });
+    })();
+
+    // Subtle Mouse Spotlight on Desktop
+    (function () {
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (!finePointer.matches || reducedMotion.matches) return;
+
+      let rafId = null;
+      window.addEventListener('pointermove', (e) => {
+        if (rafId) return;
+        rafId = requestAnimationFrame(() => {
+          document.documentElement.style.setProperty('--spot-x', `${e.clientX}px`);
+          document.documentElement.style.setProperty('--spot-y', `${e.clientY}px`);
+          rafId = null;
+        });
+      }, { passive: true });
+    })();
+
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+      });
+    }
+
     const modal = document.getElementById("imgModal");
     const zoomableImages = document.querySelectorAll(".zoomable-img");
     const zoomedImg = document.getElementById("zoomedImg");
