@@ -21,25 +21,26 @@
       --muted: #6e6259;
       --accent: #b8967d;
       --border: #dfd4c9;
-      --grid-line: rgba(184, 150, 125, 0.14);
+      --grid-line: rgba(184, 150, 125, 0.16);
       --btn-bg: #2b2420;
       --btn-ink: #fbf8f5;
-      --video-bg: #14110f;
+      --video-bg: #1d1714;
       --pdf-bg: #ffffff;
     }
 
+    /* Warm nude dark mode: lembut, tak terlalu gelap */
     [data-theme="dark"] {
-      --bg: #161311;
-      --surface: #201b18;
-      --ink: #f3ece6;
-      --muted: #b8aba0;
-      --accent: #c7a286;
-      --border: #3a312c;
-      --grid-line: rgba(199, 162, 134, 0.08);
-      --btn-bg: #f3ece6;
-      --btn-ink: #161311;
-      --video-bg: #0d0b0a;
-      --pdf-bg: #1a1614;
+      --bg: #2b231f;
+      --surface: #382e29;
+      --ink: #f6ede5;
+      --muted: #d2c1b4;
+      --accent: #d9b498;
+      --border: #554740;
+      --grid-line: rgba(217, 180, 152, 0.14);
+      --btn-bg: #ecd7c6;
+      --btn-ink: #2b231f;
+      --video-bg: #211a17;
+      --pdf-bg: #2f2622;
     }
 
     * {
@@ -48,17 +49,34 @@
       padding: 0;
     }
 
+    html {
+      background-color: var(--bg);
+    }
+
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: transparent;
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 2rem 1.25rem 4rem;
+      min-height: 100vh;
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    /* Lapisan background freeze untuk desktop & mobile (termasuk iOS Safari) */
+    .bg-grid-fixed {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
       background-color: var(--bg);
       background-image:
         linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
       background-size: 36px 36px;
-      color: var(--ink);
-      line-height: 1.6;
-      padding: 2rem 1.25rem 4rem;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transform: translateZ(0);
+      transition: background-color 0.25s ease;
     }
 
     .container {
@@ -212,12 +230,72 @@
       margin-top: 0.5rem;
     }
 
-    .pdf-frame {
-      width: 100%;
-      height: 620px;
+    .pdf-viewer {
       border: 1px solid var(--border);
       border-radius: 14px;
       background: var(--pdf-bg);
+      overflow: hidden;
+    }
+
+    .pdf-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .pdf-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .pdf-btn {
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .pdf-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .pdf-scroll-box {
+      max-height: 640px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .pdf-page-canvas {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      background: #fff;
+    }
+
+    .pdf-fallback-frame {
+      width: 100%;
+      height: 560px;
+      border: 0;
+      display: block;
     }
 
     .video-wrapper {
@@ -250,16 +328,19 @@
         padding: 1.4rem;
       }
 
-      .pdf-frame {
-        height: 430px;
+      .pdf-scroll-box {
+        max-height: 480px;
+        padding: 0.65rem;
       }
     }
   </style>
 </head>
 <body>
+  <div class="bg-grid-fixed" aria-hidden="true"></div>
+
   <main class="container">
     <header class="topbar">
-      <a class="back-link" href="index.html#frontpage">&larr; Back to Home</a>
+      <a class="back-link" href="index.html#work">&larr; Back to Projects</a>
       <div class="topbar-right">
         <span class="tag">Project 05 &bull; Case Study Video</span>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle Light or Dark Mode">
@@ -309,17 +390,22 @@
     <section class="section">
       <div class="section-header">
         <h2>Case Study Slide</h2>
-        <a class="btn" href="report/caseStudy_Airbnb.pdf" download>Download PDF</a>
+        <div class="pdf-actions">
+          <a class="pdf-btn" href="report/caseStudy_Airbnb.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+          <a class="btn" href="report/caseStudy_Airbnb.pdf" download>Download PDF</a>
+        </div>
       </div>
       <p class="section-desc">
-        Explore our slide presentation here &#11015;
+        Scroll di dalam kotak di bawah untuk baca slide terus di desktop atau telefon &#11015;
       </p>
-      <!-- Gantikan src dengan path PDF kau -->
-      <iframe
-        class="pdf-frame"
-        src="report/caseStudy_Airbnb.pdf"
-        title="Project 5 Case Study PDF"
-      ></iframe>
+
+      <div class="pdf-viewer" data-pdf-src="report/caseStudy_Airbnb.pdf">
+        <div class="pdf-toolbar">
+          <span id="pdfStatus">Loading PDF pages...</span>
+          <span id="pdfPageCount"></span>
+        </div>
+        <div class="pdf-scroll-box" id="pdfPagesContainer"></div>
+      </div>
     </section>
 
     <section class="section">
@@ -372,6 +458,65 @@
         }
       });
     })();
+  </script>
+
+  <script type="module">
+    import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+
+    const viewer = document.querySelector('.pdf-viewer');
+    const container = document.getElementById('pdfPagesContainer');
+    const statusEl = document.getElementById('pdfStatus');
+    const countEl = document.getElementById('pdfPageCount');
+    const pdfUrl = viewer?.dataset.pdfSrc;
+
+    function showFallback() {
+      if (!container || !pdfUrl) return;
+      if (statusEl) statusEl.textContent = 'Direct preview mode';
+      container.innerHTML = `
+        <iframe class="pdf-fallback-frame" src="${pdfUrl}" title="Project 5 Case Study PDF"></iframe>
+      `;
+    }
+
+    async function renderPdf() {
+      if (!pdfUrl || !container) return;
+
+      try {
+        const loadingTask = pdfjsLib.getDocument(pdfUrl);
+        const pdf = await loadingTask.promise;
+
+        if (countEl) countEl.textContent = `${pdf.numPages} pages`;
+        if (statusEl) statusEl.textContent = 'Scrollable PDF ready';
+
+        const containerWidth = container.clientWidth || 720;
+
+        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+          const page = await pdf.getPage(pageNum);
+          const unscaledViewport = page.getViewport({ scale: 1 });
+          const targetWidth = Math.max(260, containerWidth - 24);
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const scale = (targetWidth / unscaledViewport.width) * dpr;
+          const viewport = page.getViewport({ scale });
+
+          const canvas = document.createElement('canvas');
+          canvas.className = 'pdf-page-canvas';
+          canvas.width = Math.floor(viewport.width);
+          canvas.height = Math.floor(viewport.height);
+          canvas.style.width = `${targetWidth}px`;
+          canvas.style.height = `${Math.floor(viewport.height / dpr)}px`;
+
+          const ctx = canvas.getContext('2d');
+          container.appendChild(canvas);
+          await page.render({ canvasContext: ctx, viewport }).promise;
+        }
+      } catch (err) {
+        showFallback();
+      }
+    }
+
+    renderPdf();
   </script>
 </body>
 </html>
