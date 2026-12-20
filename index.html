@@ -385,17 +385,58 @@
   </main>
 
   <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>&copy; 2026 LUNA KHARISMA | SCST1133 <br><br>Faculty of Computing · Universiti Teknologi Malaysia</span>
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/luna-kharisma-882980442/?trk=contact-info">LinkedIn</a>
-        <a href="https://github.com/lunakharisma/">Github</a>
-        <a href="#">Instagram</a>
-        <a href="mailto:lunakharisma@graduate.utm.my">Email</a>
-      </div>
+  <style>
+  .footer-bubble-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 0;
+  }
+  .footer-bubbles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .f-bubble {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1.5px solid #362d27;
+    background: #faf7f3;
+    color: #362d27;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: 0 3px 0 #362d27;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .f-bubble:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 #362d27;
+  }
+  [data-theme="dark"] .f-bubble {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(250, 247, 243, 0.3);
+    color: #faf7f3;
+    box-shadow: 0 3px 0 rgba(250, 247, 243, 0.22);
+  }
+</style>
+
+<footer class="footer">
+  <div class="container footer-bubble-wrap">
+    <span>&copy; 2026 LUNA KHARISMA | SCST1133 · UTM <br><br>Faculty of Computing · Universiti Teknologi Malaysia</span>
+    <div class="footer-bubbles">
+      <a class="f-bubble" href="https://www.linkedin.com/in/luna-kharisma-882980442/?trk=contact-info" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a class="f-bubble" href="https://github.com/lunakharisma/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="f-bubble" href="#">Instagram ↗</a>
+      <a class="f-bubble" href="mailto:lunakharisma@graduate.utm.my">Email ↗</a>
     </div>
-  </footer>
+  </div>
+</footer>
 
   <!-- Project Case Study Modal -->
   <div class="modal-overlay" id="projectModal" onclick="closeModalOnBg(event, 'projectModal')">
