@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Project 5 — Case Study Video</title>
+  <!-- Apply saved or system theme early (elak flash) -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('portfolio-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
   <style>
     :root {
       --bg: #f6f1ec;
@@ -197,6 +206,12 @@
       transform: translateY(-1px);
     }
 
+    .bottom-action {
+      display: flex;
+      justify-content: flex-start;
+      margin-top: 0.5rem;
+    }
+
     .pdf-frame {
       width: 100%;
       height: 620px;
@@ -244,11 +259,11 @@
 <body>
   <main class="container">
     <header class="topbar">
-      <a class="back-link" href="index.html#projects">&larr; Back to Project</a>
+      <a class="back-link" href="index.html#frontpage">&larr; Back to Home</a>
       <div class="topbar-right">
         <span class="tag">Project 05 &bull; Case Study Video</span>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
-          Dark Mode
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle Light or Dark Mode">
+          🌙 Dark
         </button>
       </div>
     </header>
@@ -322,33 +337,41 @@
         <li><strong>Serving:</strong> Nyatakan penambahbaikan atau pembelajaran utama.</li>
       </ul>
     </section>
+
+    <!-- Butang kembali di bahagian bawah -->
+    <div class="bottom-action">
+      <a href="index.html#work" class="btn">← Back to Projects</a>
+    </div>
   </main>
 
   <script>
-    const STORAGE_KEY = "theme"; // Samakan dengan key localStorage di index.html kau kalau berbeza
-    const root = document.documentElement;
-    const toggleBtn = document.getElementById("themeToggle");
+    // Theme Toggle (Light / Dark) + sync lintas-tab
+    (function () {
+      const btn = document.getElementById('themeToggle');
+      if (!btn) return;
 
-    function applyTheme(theme) {
-      if (theme === "dark") {
-        root.setAttribute("data-theme", "dark");
-        toggleBtn.textContent = "Light Mode";
-      } else {
-        root.removeAttribute("data-theme");
-        toggleBtn.textContent = "Dark Mode";
+      function syncLabel() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
       }
-    }
 
-    const savedTheme = localStorage.getItem(STORAGE_KEY);
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+      syncLabel();
 
-    toggleBtn.addEventListener("click", () => {
-      const isDark = root.getAttribute("data-theme") === "dark";
-      const nextTheme = isDark ? "light" : "dark";
-      localStorage.setItem(STORAGE_KEY, nextTheme);
-      applyTheme(nextTheme);
-    });
+      btn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('portfolio-theme', next);
+        syncLabel();
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'portfolio-theme' && e.newValue) {
+          document.documentElement.setAttribute('data-theme', e.newValue);
+          syncLabel();
+        }
+      });
+    })();
   </script>
 </body>
 </html>
