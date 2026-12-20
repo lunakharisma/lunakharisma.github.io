@@ -2794,5 +2794,17 @@ html[data-theme="dark"] .front-banner h1 {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+
+     .portrait-img-box .portrait-dark {
+  display: none;
+}
+
+[data-theme="dark"] .portrait-img-box .portrait-light {
+  display: none;
+}
+
+[data-theme="dark"] .portrait-img-box .portrait-dark {
+  display: block;
+}
   }
 }
