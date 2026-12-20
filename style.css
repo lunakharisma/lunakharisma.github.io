@@ -2149,6 +2149,15 @@ main.container,
   gap: 0.75rem;
 }
 
+.academic-course-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.academic-course-box .academic-head {
+  width: 100%;
+}
+
 .academic-eyebrow {
   display: block;
   font-size: 0.75rem;
