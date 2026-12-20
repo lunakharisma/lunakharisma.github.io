@@ -79,6 +79,32 @@
       transition: background-color 0.25s ease;
     }
 
+    /* Animasi masuk bila scroll ke bawah */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+      will-change: opacity, transform;
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-on-scroll,
+      .reveal-on-scroll.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
     .container {
       max-width: 960px;
       margin: 0 auto;
@@ -183,7 +209,6 @@
       border-radius: 20px;
       padding: 2rem;
       margin-bottom: 2rem;
-      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .section-header {
@@ -340,7 +365,7 @@
 
   <main class="container">
     <header class="topbar">
-      <a class="back-link" href="index.html#work">&larr; Back to Projects</a>
+      <a class="back-link" href="index.html#frontpage">&larr; Back to Home</a>
       <div class="topbar-right">
         <span class="tag">Project 05 &bull; Case Study Video</span>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle Light or Dark Mode">
@@ -349,29 +374,29 @@
       </div>
     </header>
 
-    <section class="hero">
+    <section class="hero reveal-on-scroll">
       <h1>Airbnb and Apache Airflow</h1>
       <p>
         Turning raw Airbnb data into trusted, analytics-ready insights with Apache Airflow across every stage of the data engineering lifecycle, from automated ingestion and schema validation to modular transformations and reliable downstream serving.
       </p>
 
       <div class="meta-grid">
-        <div class="meta-card">
+        <div class="meta-card reveal-on-scroll">
           <span>Role</span>
           <strong>Editor &amp; Developer</strong>
         </div>
-        <div class="meta-card">
+        <div class="meta-card reveal-on-scroll">
           <span>Tools</span>
           <strong>Canva, Capcut</strong>
         </div>
-        <div class="meta-card">
+        <div class="meta-card reveal-on-scroll">
           <span>Deliverables</span>
           <strong>PDF Deck &amp; Walkthrough</strong>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section reveal-on-scroll">
       <div class="section-header">
         <h2>Case Study Video</h2>
       </div>
@@ -381,13 +406,13 @@
       <div class="video-wrapper">
         <!-- Gantikan src dengan path video kau, contoh: assets/project5-casestudy.mp4 -->
         <video controls preload="metadata" poster="assets/project5-poster.jpg">
-          <source src="assets/project5-casestudy.mp4" type="video/mp4" />
+          <source src="report/video_Airbnb.mp4" type="video/mp4" />
           Browser kau tak menyokong tag video HTML5.
         </video>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section reveal-on-scroll">
       <div class="section-header">
         <h2>Case Study Slide</h2>
         <div class="pdf-actions">
@@ -396,7 +421,7 @@
         </div>
       </div>
       <p class="section-desc">
-        Scroll di dalam kotak di bawah untuk baca slide terus di desktop atau telefon &#11015;
+        Scroll down to read the presentation slide ⬇ &#11015;
       </p>
 
       <div class="pdf-viewer" data-pdf-src="report/caseStudy_Airbnb.pdf">
@@ -408,7 +433,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section reveal-on-scroll">
       <div class="section-header">
         <h2>Lifecycle Stages</h2>
       </div>
@@ -425,7 +450,7 @@
     </section>
 
     <!-- Butang kembali di bahagian bawah -->
-    <div class="bottom-action">
+    <div class="bottom-action reveal-on-scroll">
       <a href="index.html#work" class="btn">← Back to Projects</a>
     </div>
   </main>
@@ -456,6 +481,37 @@
           document.documentElement.setAttribute('data-theme', e.newValue);
           syncLabel();
         }
+      });
+    })();
+
+    // Scroll Reveal Animation
+    (function () {
+      const revealItems = document.querySelectorAll('.reveal-on-scroll');
+      if (!revealItems.length) return;
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealItems.forEach((item) => item.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      );
+
+      revealItems.forEach((item, idx) => {
+        if (item.classList.contains('meta-card')) {
+          item.style.transitionDelay = `${idx * 70}ms`;
+        }
+        observer.observe(item);
       });
     })();
   </script>
