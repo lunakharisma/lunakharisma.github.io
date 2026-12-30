@@ -1,1 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industry Talk 1 | Poster &amp; Report</title>
+  <!-- Apply saved or system theme early (elak flash) -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('portfolio-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Hiasan Bintang Kecil Terapung (Full Page) -->
+  <div class="bg-floats" aria-hidden="true">
+    <span class="float-star s1">✦</span>
+    <span class="float-star s2">✧</span>
+    <span class="float-star s3">✦</span>
+    <span class="float-star s4">✧</span>
+    <span class="float-star s7">✦</span>
+    <span class="float-star s8">✧</span>
+  </div>
 
+  <!-- Spotlight Mouse (Desktop) -->
+  <div class="bg-spotlight" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html#frontpage" class="brand">← BACK TO HOME</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#frontpage">Home</a>
+        <a href="index.html#about">About Me</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#work">Project</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle Light or Dark Mode">🌙 Dark</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Kotak 1: Ringkasan & Poster -->
+    <section class="grid-box section-block anim-masuk">
+      <div class="box-header">
+        <span class="tag">INDUSTRY TALK 1</span>
+        <span class="coords">SCST1133</span>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <h1>Creative Thinking — Dr. Zahari Othman 🚀</h1>
+          <p class="talk-lead-text">
+            I attended an industry talk on Creative Thinking by Dr. Zahari Othman, where I gained valuable knowledge and learned many new things. The session helped me to understand the importance of creative, critical and metacognition thinking especially in Computer Science and Data Engineering.
+          </p>
+        </div>
+
+        <div class="portrait-frame">
+          <div class="portrait-img-box">
+            <img id="posterImg" class="zoomable-img" src="images/talk1_Poster.webp" alt="Poster Industry Talk 1" />
+          </div>
+          <div class="portrait-caption">
+            <span>POSTER (CLICK TO ZOOM)</span>
+            <span>↑</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kotak 2: Maklumat Talk & Butang Report PDF / LinkedIn -->
+    <section class="grid-box section-block talk-details-box reveal-on-scroll">
+      <div class="box-header">
+        <span class="tag">INDUSTRY TALK 01</span>
+        <span class="coords">TALK DETAILS &amp; REPORT</span>
+      </div>
+
+      <div class="talk-info-body">
+        <h2 class="talk-ref-title">ᴄʀᴇᴀᴛɪᴠᴇ ᴛʜɪɴᴋɪɴɢ ⋆.˚ ᡣ𐭩 </h2>
+        <p class="talk-ref-speaker">Dr Zahari Othman</p>
+        <p class="talk-ref-role">Director, Center for Teaching Thinking &amp; Innovation (CenT-TI)</p>
+
+        <hr class="nude-divider" />
+
+        <dl class="talk-meta-list">
+          <div class="talk-meta-item">
+            <dt>DATE</dt>
+            <dd>3 November 2026</dd>
+          </div>
+          <div class="talk-meta-item">
+            <dt>TIME</dt>
+            <dd>10 am to 6 pm</dd>
+          </div>
+          <div class="talk-meta-item">
+            <dt>VENUE</dt>
+            <dd>BK1, Block N28</dd>
+          </div>
+        </dl>
+
+        <hr class="nude-divider" />
+
+        <div class="hero-actions talk-actions">
+          <a href="report/industry_talk1.pdf" target="_blank" rel="noopener noreferrer" class="btn-solid">View My Report ➜</a>
+          <a href="https://lnkd.in/p/gDJ8xCgQ" target="_blank" rel="noopener noreferrer" class="btn-outline">View Post LinkedIn ➜</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kotak 3: Reflection & Photos Taken (gaya sama macam atas) -->
+    <section class="grid-box section-block talk-reflection-box reveal-on-scroll">
+      <div class="box-header">
+        <span class="tag">REFLECTION &amp; PHOTOS TAKEN</span>
+        <span class="coords">INDUSTRY TALK 01</span>
+      </div>
+
+      <div class="reflection-body">
+        <div class="reflection-text-block">
+          <span class="talk-eyebrow">KEY REFLECTION</span>
+          <h2 class="talk-ref-title">SELF REFLECTION</h2>
+          <p>
+            From this industry talk, I learned that creative thinking is important in Computer Science and Data Engineering because it allows us to develop innovative solutions, explore new ideas, and find different ways to solve complex problems. I will focus on improving my technical skills, especially in programming, data analysis and problem-solving. I also plan to gain more practical experience by working on projects and participating in workshops. I believe that the next 4 years are not just about earning a degree, but also about building myself into a creative thinker, a critical problem-solver, and a competent future data engineer.
+          </p>
+        </div>
+
+        <hr class="nude-divider" />
+
+        <div class="photos-taken-block">
+          <div class="photos-taken-head">
+            <span class="talk-eyebrow">PHOTOS TAKEN</span>
+            <span class="coords">📸📸</span>
+          </div>
+
+          <!-- Tukar nama fail gambar ikut folder images/ kau -->
+          <div class="photos-taken-grid">
+            <figure class="photo-card reveal-on-scroll">
+              <div class="photo-card-box">
+                <img class="zoomable-img" src="images/photo_talk1.jpg" alt="Industry Talk 1 Photo 1" />
+              </div>
+              <figcaption>
+                <span>PHOTO 01</span>
+                <span>↑</span>
+              </figcaption>
+            </figure>
+
+            <figure class="photo-card reveal-on-scroll">
+              <div class="photo-card-box">
+                <img class="zoomable-img" src="images/photo2_talk1.jpg" alt="Industry Talk 1 Photo 2" />
+              </div>
+              <figcaption>
+                <span>PHOTO 02</span>
+                <span>↑</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Butang kembali di bahagian bawah -->
+    <div class="hero-actions bottom-action reveal-on-scroll">
+      <a href="index.html#work" class="btn-solid">← Back to Projects</a>
+    </div>
+  </main>
+
+  <!-- Modal / Lightbox untuk gambar zoom (poster + photos taken) -->
+  <div id="imgModal" class="img-modal">
+    <span class="close-modal">&times;</span>
+    <img class="modal-content" id="zoomedImg" alt="Zoomed Image">
+  </div>
+
+  <script>
+    // Theme Toggle (Light / Dark) + sync lintas-tab
+    (function () {
+      const btn = document.getElementById('themeToggle');
+      if (!btn) return;
+
+      function syncLabel() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+      }
+
+      syncLabel();
+
+      btn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('portfolio-theme', next);
+        syncLabel();
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'portfolio-theme' && e.newValue) {
+          document.documentElement.setAttribute('data-theme', e.newValue);
+          syncLabel();
+        }
+      });
+    })();
+
+    // Subtle Mouse Spotlight on Desktop
+    (function () {
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (!finePointer.matches || reducedMotion.matches) return;
+
+      let rafId = null;
+      window.addEventListener('pointermove', (e) => {
+        if (rafId) return;
+        rafId = requestAnimationFrame(() => {
+          document.documentElement.style.setProperty('--spot-x', `${e.clientX}px`);
+          document.documentElement.style.setProperty('--spot-y', `${e.clientY}px`);
+          rafId = null;
+        });
+      }, { passive: true });
+    })();
+
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+      });
+    }
+
+    const modal = document.getElementById("imgModal");
+    const zoomableImages = document.querySelectorAll(".zoomable-img");
+    const zoomedImg = document.getElementById("zoomedImg");
+    const closeBtn = document.querySelector(".close-modal");
+
+    zoomableImages.forEach((img) => {
+      img.onclick = function() {
+        modal.style.display = "flex";
+        zoomedImg.src = this.src;
+        zoomedImg.alt = this.alt;
+      };
+    });
+
+    closeBtn.onclick = function() {
+      modal.style.display = "none";
+    };
+
+    modal.onclick = function(e) {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    };
+
+    const revealItems = document.querySelectorAll(".reveal-on-scroll");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+    );
+
+    revealItems.forEach((item) => observer.observe(item));
+  </script>
+</body>
+</html>
